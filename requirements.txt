@@ -1,0 +1,12 @@
+django>=5.1
+psycopg[binary]
+pillow
+django-filter
+django-widget-tweaks
+django-crispy-forms
+crispy-bootstrap5
+reportlab
+openpyxl
+python-dotenv
+whitenoise
+gunicorn
