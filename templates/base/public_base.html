@@ -1,0 +1,870 @@
+
+{% load i18n static %}
+{% get_current_language as CURRENT_LANG %}
+
+<!DOCTYPE html>
+<html lang="{{ CURRENT_LANG|default:'en' }}" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#071B35">
+    <meta name="description" content="MedCore Clinic - Professional Healthcare Services">
+
+    <title>{% block title %}MedCore Clinic | Healthcare Excellence{% endblock %}</title>
+
+    <!-- LOCAL ASSETS -->
+    <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'vendor/bootstrap-icons/font/bootstrap-icons.min.css' %}" rel="stylesheet">
+    <link href="{% static 'vendor/flag-icons/css/flag-icons.min.css' %}" rel="stylesheet">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Khmer:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- MAIN CSS -->
+    <link href="{% static 'css/main.css' %}" rel="stylesheet">
+
+    <style>
+    /* =========================================
+       MEDCORE PREMIUM 3D PUBLIC WEBSITE
+    ========================================= */
+
+    :root {
+        --mc-primary: #0877E8;
+        --mc-secondary: #00C6D7;
+        --mc-dark: #071B35;
+        --mc-dark-2: #102C4D;
+        --mc-light: #F3F8FF;
+        --mc-text: #243B53;
+        --mc-radius: 18px;
+        --mc-shadow: 0 12px 35px rgba(14, 55, 100, .10);
+        --mc-shadow-hover: 0 22px 45px rgba(8, 119, 232, .18);
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+        font-family: 'Inter', 'Noto Sans Khmer', sans-serif;
+        color: var(--mc-text);
+        background: #F5F9FF;
+        overflow-x: hidden;
+    }
+
+    /* 3D NAVBAR */
+
+    .mc-public-navbar {
+        min-height: 82px;
+        background: rgba(255,255,255,.90);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-bottom: 1px solid rgba(255,255,255,.8);
+        box-shadow: 0 5px 25px rgba(15, 45, 80, .07);
+        transition: .3s ease;
+        z-index: 1050;
+    }
+
+    .mc-public-navbar .container {
+        max-width: 1440px;
+    }
+
+    /* LOGO */
+
+    .mc-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: var(--mc-dark);
+        font-weight: 800;
+        font-size: 1.35rem;
+    }
+
+    .mc-brand-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 15px;
+        display: grid;
+        place-items: center;
+        color: white;
+        font-size: 23px;
+        background: linear-gradient(145deg, #27B8FF, #0864DB);
+        box-shadow:
+            0 7px 0 #064DA9,
+            0 12px 22px rgba(8,119,232,.3);
+        transition: .3s ease;
+    }
+
+    .mc-brand:hover .mc-brand-icon {
+        transform: translateY(-4px) rotate(-5deg);
+        box-shadow:
+            0 10px 0 #064DA9,
+            0 18px 25px rgba(8,119,232,.35);
+    }
+
+    .mc-brand-text small {
+        display: block;
+        font-size: .62rem;
+        letter-spacing: 2px;
+        color: #8095AE;
+        font-weight: 700;
+    }
+
+    /* NAVIGATION */
+
+    .mc-public-navbar .nav-link {
+        position: relative;
+        padding: 12px 13px !important;
+        color: #53677F;
+        font-size: .88rem;
+        font-weight: 600;
+        transition: .25s ease;
+    }
+
+    .mc-public-navbar .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 13px;
+        right: 13px;
+        bottom: 3px;
+        height: 3px;
+        border-radius: 10px;
+        background: linear-gradient(90deg, #0877E8, #00C6D7);
+        transform: scaleX(0);
+        transition: .3s ease;
+    }
+
+    .mc-public-navbar .nav-link:hover {
+        color: var(--mc-primary);
+        transform: translateY(-2px);
+    }
+
+    .mc-public-navbar .nav-link:hover::after {
+        transform: scaleX(1);
+    }
+
+    /* 3D BUTTONS */
+
+    .mc-btn-primary {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 9px;
+        padding: 11px 20px;
+        color: white !important;
+        text-decoration: none;
+        font-size: .85rem;
+        font-weight: 700;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #168BFF, #075BD0);
+        box-shadow:
+            0 5px 0 #064DA9,
+            0 9px 20px rgba(8,119,232,.22);
+        transition: .2s ease;
+    }
+
+    .mc-btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow:
+            0 7px 0 #064DA9,
+            0 14px 25px rgba(8,119,232,.3);
+    }
+
+    .mc-btn-primary:active {
+        transform: translateY(3px);
+        box-shadow: 0 2px 0 #064DA9;
+    }
+
+    .mc-btn-outline {
+        padding: 10px 18px;
+        color: var(--mc-primary);
+        text-decoration: none;
+        font-size: .85rem;
+        font-weight: 700;
+        border: 1px solid #C9DDF5;
+        border-radius: 12px;
+        background: white;
+        transition: .25s ease;
+    }
+
+    .mc-btn-outline:hover {
+        background: #EAF4FF;
+        transform: translateY(-2px);
+        box-shadow: var(--mc-shadow);
+    }
+
+    /* LANGUAGE SWITCHER */
+
+    .mc-language-btn {
+        border: 1px solid #DFE9F5;
+        background: white;
+        color: #334B65;
+        border-radius: 11px;
+        padding: 9px 12px;
+        font-size: .82rem;
+        font-weight: 600;
+        transition: .25s;
+    }
+
+    .mc-language-btn:hover {
+        border-color: var(--mc-primary);
+        color: var(--mc-primary);
+        box-shadow: 0 5px 15px rgba(8,119,232,.1);
+    }
+
+    .mc-language-menu {
+        border: 1px solid #E5EDF7;
+        border-radius: 14px;
+        padding: 7px;
+        box-shadow: 0 15px 40px rgba(12,40,75,.14);
+    }
+
+    .mc-language-menu .dropdown-item {
+        border-radius: 9px;
+        padding: 10px 12px;
+        font-size: .85rem;
+    }
+
+    .mc-language-menu .dropdown-item:hover {
+        background: #EDF6FF;
+        color: var(--mc-primary);
+    }
+
+    /* PAGE CONTENT */
+
+    .mc-public-content {
+        min-height: 65vh;
+        width: 100%;
+    }
+
+    /* ALERTS */
+
+    .mc-public-alert {
+        border: none;
+        border-radius: 13px;
+        box-shadow: var(--mc-shadow);
+    }
+
+    /* 3D CONTENT CARDS */
+
+    .mc-public-content .card {
+        border: 1px solid rgba(226,235,246,.9);
+        border-radius: var(--mc-radius);
+        box-shadow: var(--mc-shadow);
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .mc-public-content .card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--mc-shadow-hover);
+    }
+
+    .mc-public-content img {
+        max-width: 100%;
+    }
+
+    /* FOOTER */
+
+    .mc-public-footer {
+        position: relative;
+        overflow: hidden;
+        color: white;
+        background:
+            radial-gradient(circle at 85% 10%, rgba(0,198,215,.18), transparent 30%),
+            radial-gradient(circle at 5% 90%, rgba(8,119,232,.20), transparent 35%),
+            linear-gradient(135deg, #071B35, #102E50 65%, #071B35);
+    }
+
+    .mc-public-footer::before {
+        content: "";
+        position: absolute;
+        width: 320px;
+        height: 320px;
+        top: -170px;
+        right: 8%;
+        border: 1px solid rgba(255,255,255,.09);
+        border-radius: 50%;
+        box-shadow:
+            0 0 0 35px rgba(255,255,255,.025),
+            0 0 0 70px rgba(255,255,255,.02);
+        pointer-events: none;
+    }
+
+    .mc-footer-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .mc-footer-heading {
+        font-size: .95rem;
+        font-weight: 800;
+        margin-bottom: 20px;
+        color: white;
+    }
+
+    .mc-footer-text {
+        color: #A9BCD1;
+        font-size: .85rem;
+        line-height: 1.9;
+    }
+
+    .mc-footer-link {
+        display: inline-block;
+        color: #A9BCD1;
+        font-size: .84rem;
+        text-decoration: none;
+        margin-bottom: 11px;
+        transition: .2s ease;
+    }
+
+    .mc-footer-link:hover {
+        color: #38BDF8;
+        transform: translateX(4px);
+    }
+
+    .mc-footer-brand-icon {
+        width: 43px;
+        height: 43px;
+        display: inline-grid;
+        place-items: center;
+        border-radius: 13px;
+        color: white;
+        font-size: 21px;
+        background: linear-gradient(135deg, #1BA7FF, #0870DE);
+        box-shadow: 0 6px 0 #064B9E;
+    }
+
+    .mc-footer-bottom {
+        border-top: 1px solid rgba(255,255,255,.12);
+    }
+
+    /* SCROLL TO TOP */
+
+    .mc-scroll-top {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        width: 45px;
+        height: 45px;
+        display: grid;
+        place-items: center;
+        border: none;
+        border-radius: 13px;
+        color: white;
+        background: linear-gradient(135deg, #1599FF, #075BD0);
+        box-shadow: 0 5px 0 #064DA9, 0 10px 20px rgba(8,119,232,.2);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(15px);
+        transition: .25s ease;
+        z-index: 1040;
+    }
+
+    .mc-scroll-top.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .mc-scroll-top:hover {
+        transform: translateY(-4px);
+    }
+
+    /* ACCESSIBILITY */
+
+    :focus-visible {
+        outline: 3px solid rgba(8,119,232,.5);
+        outline-offset: 3px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 991px) {
+        .mc-public-navbar {
+            min-height: 70px;
+        }
+
+        .mc-public-navbar .navbar-collapse {
+            padding: 15px 0 20px;
+        }
+
+        .mc-public-navbar .nav-link {
+            padding: 10px 5px !important;
+        }
+
+        .mc-public-navbar .nav-link::after {
+            display: none;
+        }
+
+        .mc-nav-actions {
+            flex-wrap: wrap;
+            padding-top: 12px;
+            border-top: 1px solid #EAF0F7;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .mc-brand {
+            font-size: 1.15rem;
+        }
+
+        .mc-brand-icon {
+            width: 41px;
+            height: 41px;
+        }
+
+        .mc-public-footer {
+            padding-top: 45px !important;
+            padding-bottom: 25px !important;
+        }
+
+        .mc-footer-bottom .container {
+            flex-direction: column;
+            gap: 12px;
+            text-align: center;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            scroll-behavior: auto !important;
+            transition-duration: .01ms !important;
+            animation-duration: .01ms !important;
+        }
+    }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+<!-- =================================
+     PUBLIC NAVBAR
+================================== -->
+
+<nav class="navbar navbar-expand-lg mc-public-navbar sticky-top">
+    <div class="container">
+
+        <!-- BRAND -->
+        <a class="mc-brand" href="{% url 'public:home' %}">
+            <span class="mc-brand-icon">
+                <i class="bi bi-hospital"></i>
+            </span>
+
+            <span class="mc-brand-text">
+                MedCore
+                <small>HEALTHCARE EXCELLENCE</small>
+            </span>
+        </a>
+
+        <!-- MOBILE TOGGLE -->
+        <button class="navbar-toggler border-0 shadow-none"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#publicNav"
+                aria-controls="publicNav"
+                aria-expanded="false"
+                aria-label="{% trans 'Toggle navigation' %}">
+
+            <i class="bi bi-list fs-2 text-primary"></i>
+        </button>
+
+        <!-- NAVIGATION -->
+        <div class="collapse navbar-collapse" id="publicNav">
+
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'public:home' %}">
+                        {% trans "Home" %}
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'public:about' %}">
+                        {% trans "About Us" %}
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'public:services' %}">
+                        {% trans "Services" %}
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'public:doctors' %}">
+                        {% trans "Doctors" %}
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'public:contact' %}">
+                        {% trans "Contact" %}
+                    </a>
+                </li>
+
+            </ul>
+
+            <!-- ACTIONS -->
+            <div class="d-flex align-items-center gap-2 mc-nav-actions">
+
+                <!-- LANGUAGE -->
+                <div class="dropdown">
+
+                    <button class="mc-language-btn dropdown-toggle d-flex align-items-center gap-2"
+                            type="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false">
+
+                        {% if CURRENT_LANG == 'km' %}
+                            <span class="fi fi-kh"></span>
+                            ខ្មែរ
+                        {% elif CURRENT_LANG == 'zh' %}
+                            <span class="fi fi-cn"></span>
+                            中文
+                        {% elif CURRENT_LANG == 'fr' %}
+                            <span class="fi fi-fr"></span>
+                            Français
+                        {% else %}
+                            <span class="fi fi-gb"></span>
+                            English
+                        {% endif %}
+
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end mc-language-menu">
+
+                        {% for lang_code, lang_name in LANGUAGES %}
+                            <li>
+                                <form action="{% url 'set_language' %}" method="post">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                    <input type="hidden" name="language" value="{{ lang_code }}">
+
+                                    <button class="dropdown-item d-flex align-items-center gap-2"
+                                            type="submit">
+
+                                        {% if lang_code == 'km' %}
+                                            <span class="fi fi-kh"></span>
+                                        {% elif lang_code == 'en' %}
+                                            <span class="fi fi-gb"></span>
+                                        {% elif lang_code == 'zh' %}
+                                            <span class="fi fi-cn"></span>
+                                        {% elif lang_code == 'fr' %}
+                                            <span class="fi fi-fr"></span>
+                                        {% endif %}
+
+                                        {{ lang_name }}
+
+                                        {% if CURRENT_LANG == lang_code %}
+                                            <i class="bi bi-check2 ms-auto text-primary"></i>
+                                        {% endif %}
+
+                                    </button>
+                                </form>
+                            </li>
+                        {% endfor %}
+
+                    </ul>
+                </div>
+
+                <!-- APPOINTMENT -->
+                <a href="{% url 'public:appointment' %}"
+                   class="mc-btn-primary">
+
+                    <i class="bi bi-calendar2-check"></i>
+                    <span>{% trans "Book Appointment" %}</span>
+
+                </a>
+
+                <!-- STAFF LOGIN -->
+                <a href="{% url 'accounts:login' %}"
+                   class="mc-btn-outline">
+
+                    <i class="bi bi-person-lock me-1"></i>
+                    {% trans "Staff Login" %}
+
+                </a>
+
+            </div>
+        </div>
+    </div>
+</nav>
+
+
+<!-- =================================
+     DJANGO MESSAGES
+================================== -->
+
+{% if messages %}
+    <div class="container mt-4">
+
+        {% for message in messages %}
+
+            <div class="alert mc-public-alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show"
+                 role="alert">
+
+                {{ message }}
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert"
+                        aria-label="{% trans 'Close' %}">
+                </button>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+{% endif %}
+
+
+<!-- =================================
+     MAIN PAGE CONTENT
+================================== -->
+
+<main class="mc-public-content">
+    {% block content %}{% endblock %}
+</main>
+
+
+<!-- =================================
+     PREMIUM FOOTER
+================================== -->
+
+<footer class="mc-public-footer py-5 mt-5">
+
+    <div class="container mc-footer-content">
+
+        <div class="row g-5">
+
+            <!-- BRAND -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="d-flex align-items-center gap-3 mb-3">
+
+                    <span class="mc-footer-brand-icon">
+                        <i class="bi bi-hospital"></i>
+                    </span>
+
+                    <div>
+                        <h5 class="fw-bold mb-0 text-white">
+                            MedCore Clinic
+                        </h5>
+
+                        <small class="text-info">
+                            PROFESSIONAL HEALTHCARE
+                        </small>
+                    </div>
+
+                </div>
+
+                <p class="mc-footer-text">
+                    {% trans "Providing quality healthcare services to our community." %}
+                </p>
+
+                <div class="d-flex gap-3 mt-4">
+                    <a href="#" class="mc-footer-link" aria-label="Facebook">
+                        <i class="bi bi-facebook fs-5"></i>
+                    </a>
+
+                    <a href="#" class="mc-footer-link" aria-label="Instagram">
+                        <i class="bi bi-instagram fs-5"></i>
+                    </a>
+
+                    <a href="#" class="mc-footer-link" aria-label="Telegram">
+                        <i class="bi bi-telegram fs-5"></i>
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- QUICK LINKS -->
+            <div class="col-lg-2 col-md-6">
+
+                <h6 class="mc-footer-heading">
+                    {% trans "Quick Links" %}
+                </h6>
+
+                <div class="d-flex flex-column">
+
+                    <a href="{% url 'public:home' %}" class="mc-footer-link">
+                        {% trans "Home" %}
+                    </a>
+
+                    <a href="{% url 'public:about' %}" class="mc-footer-link">
+                        {% trans "About Us" %}
+                    </a>
+
+                    <a href="{% url 'public:services' %}" class="mc-footer-link">
+                        {% trans "Services" %}
+                    </a>
+
+                    <a href="{% url 'public:doctors' %}" class="mc-footer-link">
+                        {% trans "Doctors" %}
+                    </a>
+
+                    <a href="{% url 'public:contact' %}" class="mc-footer-link">
+                        {% trans "Contact" %}
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- CONTACT -->
+            <div class="col-lg-3 col-md-6">
+
+                <h6 class="mc-footer-heading">
+                    {% trans "Contact Info" %}
+                </h6>
+
+                <p class="mc-footer-text">
+                    <i class="bi bi-geo-alt-fill text-info me-2"></i>
+                    {% trans "Phnom Penh, Cambodia" %}
+                </p>
+
+                <p class="mc-footer-text">
+                    <i class="bi bi-telephone-fill text-info me-2"></i>
+                    +855 23 000 000
+                </p>
+
+                <p class="mc-footer-text">
+                    <i class="bi bi-envelope-fill text-info me-2"></i>
+                    info@medicare.clinic
+                </p>
+
+            </div>
+
+            <!-- OPENING HOURS -->
+            <div class="col-lg-3 col-md-6">
+
+                <h6 class="mc-footer-heading">
+                    {% trans "Opening Hours" %}
+                </h6>
+
+                <p class="mc-footer-text">
+                    {% trans "Mon – Fri: 8:00 AM – 6:00 PM" %}
+                </p>
+
+                <p class="mc-footer-text">
+                    {% trans "Saturday: 8:00 AM – 12:00 PM" %}
+                </p>
+
+                <p class="mc-footer-text">
+                    {% trans "Sunday: Closed" %}
+                </p>
+
+                <a href="{% url 'public:appointment' %}"
+                   class="mc-btn-primary mt-2">
+
+                    <i class="bi bi-calendar-plus"></i>
+                    {% trans "Book Now" %}
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- COPYRIGHT -->
+        <div class="mc-footer-bottom mt-5 pt-4">
+
+            <div class="container px-0 d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                <p class="mc-footer-text mb-0">
+                    © {% now "Y" %} MedCore Clinic.
+                    {% trans "All rights reserved." %}
+                </p>
+
+                <a href="{% url 'public:privacy' %}"
+                   class="mc-footer-link mb-0">
+
+                    {% trans "Privacy Policy" %}
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</footer>
+
+
+<!-- SCROLL TO TOP -->
+<button type="button"
+        class="mc-scroll-top"
+        id="mcScrollTop"
+        aria-label="{% trans 'Scroll to top' %}">
+
+    <i class="bi bi-arrow-up"></i>
+
+</button>
+
+
+<!-- =================================
+     LOCAL JAVASCRIPT
+================================== -->
+
+<script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* Scroll to top */
+    const scrollButton = document.getElementById("mcScrollTop");
+
+    if (scrollButton) {
+
+        window.addEventListener("scroll", function () {
+            scrollButton.classList.toggle("show", window.scrollY > 350);
+        }, { passive: true });
+
+        scrollButton.addEventListener("click", function () {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+
+    }
+
+    /* Close mobile navigation after clicking link */
+    document.querySelectorAll("#publicNav .nav-link").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            const nav = document.getElementById("publicNav");
+
+            if (nav && nav.classList.contains("show")) {
+                bootstrap.Collapse.getOrCreateInstance(nav).hide();
+            }
+
+        });
+
+    });
+
+});
+</script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

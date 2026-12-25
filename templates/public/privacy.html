@@ -1,0 +1,26 @@
+{% extends "base/public_base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Privacy Policy — MediCare Clinic" %}{% endblock %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <h1 class="fw-bold mb-4">{% trans "Privacy Policy" %}</h1>
+        <p class="text-muted">{% trans "Last updated: January 2025" %}</p>
+        <hr class="mb-4">
+        <h5 class="fw-semibold mb-2">{% trans "1. Information We Collect" %}</h5>
+        <p class="text-muted mb-4">{% trans "We collect personal and medical information necessary for providing healthcare services, including your name, contact details, and medical history." %}</p>
+        <h5 class="fw-semibold mb-2">{% trans "2. How We Use Your Information" %}</h5>
+        <p class="text-muted mb-4">{% trans "Your information is used solely for providing medical care, scheduling appointments, billing, and communicating with you about your health." %}</p>
+        <h5 class="fw-semibold mb-2">{% trans "3. Data Security" %}</h5>
+        <p class="text-muted mb-4">{% trans "We implement appropriate technical and organizational measures to protect your personal and medical information against unauthorized access." %}</p>
+        <h5 class="fw-semibold mb-2">{% trans "4. Your Rights" %}</h5>
+        <p class="text-muted mb-4">{% trans "You have the right to access, correct, or request deletion of your personal data. Contact us at privacy@medicare.clinic." %}</p>
+        <h5 class="fw-semibold mb-2">{% trans "5. Contact" %}</h5>
+        <p class="text-muted">{% trans "For privacy-related questions, contact us at:" %} <a href="mailto:privacy@medicare.clinic">privacy@medicare.clinic</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

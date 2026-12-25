@@ -1,0 +1,874 @@
+
+{% load i18n %}
+{% with ns=request.resolver_match.namespace u=request.user %}
+
+<style>
+/* =========================================================
+   MEDCORE — 3D PREMIUM SIDEBAR
+   Django 4.2 | Bootstrap Icons | Khmer + English
+========================================================= */
+
+:root {
+    --mc-sidebar-width: 240px;
+    --mc-bg: #071426;
+    --mc-bg-light: #0c2039;
+    --mc-primary: #318bff;
+    --mc-cyan: #31d9f5;
+    --mc-text: #e8f2ff;
+    --mc-muted: #91a9c5;
+    --mc-border: rgba(120, 180, 255, .13);
+    --mc-glow: rgba(49, 139, 255, .35);
+    --mc-active: rgba(49, 139, 255, .18);
+}
+
+/* SIDEBAR BASE */
+#mc-sidebar {
+    width: var(--mc-sidebar-width);
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: var(--mc-text);
+    background:
+        radial-gradient(ellipse at 15% 5%, rgba(30, 117, 255, .20), transparent 35%),
+        radial-gradient(ellipse at 95% 75%, rgba(0, 214, 255, .10), transparent 35%),
+        linear-gradient(160deg, #0b1c34 0%, #071426 55%, #06101e 100%);
+    border-right: 1px solid var(--mc-border);
+    box-shadow:
+        12px 0 45px rgba(0, 0, 0, .28),
+        inset -1px 0 0 rgba(255, 255, 255, .035);
+    font-family: "Inter", "Noto Sans Khmer", sans-serif;
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+/* LIGHT EFFECT */
+#mc-sidebar::before {
+    content: "";
+    position: absolute;
+    top: -120px;
+    left: -100px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(36, 130, 255, .15);
+    filter: blur(75px);
+    pointer-events: none;
+}
+
+#mc-sidebar::after {
+    content: "";
+    position: absolute;
+    bottom: 90px;
+    right: -120px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: rgba(0, 220, 255, .09);
+    filter: blur(75px);
+    pointer-events: none;
+}
+
+#mc-sidebar > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* BRAND */
+.mc-brand {
+    min-height: 86px;
+    padding: 19px 20px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border-bottom: 1px solid var(--mc-border);
+}
+
+.mc-brand-logo {
+    width: 47px;
+    height: 47px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 23px;
+    color: white;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #2385ff, #13c9e8);
+    box-shadow:
+        0 7px 22px rgba(35, 133, 255, .4),
+        0 0 25px rgba(19, 201, 232, .18),
+        inset 0 1px 1px rgba(255,255,255,.4);
+    transform: perspective(300px) rotateY(-8deg);
+    transition: .35s ease;
+}
+
+.mc-brand:hover .mc-brand-logo {
+    transform: perspective(300px) rotateY(8deg) rotateX(8deg) scale(1.07);
+    box-shadow: 0 0 32px rgba(49, 139, 255, .55);
+}
+
+.mc-brand-name {
+    font-size: 21px;
+    font-weight: 850;
+    letter-spacing: -.7px;
+    line-height: 1.2;
+    background: linear-gradient(90deg, #fff, #7edfff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.mc-brand-sub {
+    margin-top: 4px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--mc-muted);
+}
+
+/* SEARCH */
+.mc-search-wrap {
+    padding: 18px 17px 12px;
+}
+
+.mc-search-inner {
+    height: 42px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(140, 185, 255, .15);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, .045);
+    transition: .3s ease;
+}
+
+.mc-search-inner:focus-within {
+    border-color: var(--mc-primary);
+    background: rgba(49, 139, 255, .09);
+    box-shadow: 0 0 0 3px rgba(49, 139, 255, .10),
+                0 0 20px rgba(49, 139, 255, .12);
+}
+
+.mc-search-inner i {
+    color: #79a9dd;
+    font-size: 14px;
+}
+
+.mc-search-inner input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: white;
+    font-size: 12px;
+}
+
+.mc-search-inner input::placeholder {
+    color: #8299b5;
+}
+
+/* NAV SCROLL */
+.mc-nav-scroll {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 8px 13px 20px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 160, 230, .25) transparent;
+}
+
+.mc-nav-scroll::-webkit-scrollbar {
+    width: 4px;
+}
+
+.mc-nav-scroll::-webkit-scrollbar-thumb {
+    background: rgba(100, 160, 230, .25);
+    border-radius: 10px;
+}
+
+/* SECTION LABEL */
+.mc-section-label {
+    padding: 22px 11px 9px;
+    color: #6886a9;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+/* NAV ITEM */
+.mc-nav-item {
+    position: relative;
+    margin: 4px 0;
+    border-radius: 12px;
+    transition: transform .28s ease, background .28s ease;
+    animation: mcSlideIn .5s both;
+    animation-delay: calc(var(--mc-delay, 0) * 35ms);
+}
+
+.mc-nav-item[data-delay="0"] { --mc-delay: 0; }
+.mc-nav-item[data-delay="1"] { --mc-delay: 1; }
+.mc-nav-item[data-delay="2"] { --mc-delay: 2; }
+.mc-nav-item[data-delay="3"] { --mc-delay: 3; }
+.mc-nav-item[data-delay="4"] { --mc-delay: 4; }
+.mc-nav-item[data-delay="5"] { --mc-delay: 5; }
+.mc-nav-item[data-delay="6"] { --mc-delay: 6; }
+.mc-nav-item[data-delay="7"] { --mc-delay: 7; }
+.mc-nav-item[data-delay="8"] { --mc-delay: 8; }
+.mc-nav-item[data-delay="9"] { --mc-delay: 9; }
+.mc-nav-item[data-delay="10"] { --mc-delay: 10; }
+.mc-nav-item[data-delay="11"] { --mc-delay: 11; }
+.mc-nav-item[data-delay="12"] { --mc-delay: 12; }
+.mc-nav-item[data-delay="13"] { --mc-delay: 13; }
+.mc-nav-item[data-delay="14"] { --mc-delay: 14; }
+
+@keyframes mcSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.mc-nav-item > a {
+    position: relative;
+    min-height: 49px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #a9bed8;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    transition: .28s ease;
+    overflow: hidden;
+}
+
+/* 3D HOVER */
+.mc-nav-item > a:hover {
+    color: #fff;
+    background: linear-gradient(
+        105deg,
+        rgba(49, 139, 255, .18),
+        rgba(49, 217, 245, .07)
+    );
+    border-color: rgba(75, 160, 255, .18);
+    transform: perspective(500px) translateX(4px) translateZ(8px);
+    box-shadow:
+        5px 7px 18px rgba(0, 0, 0, .17),
+        0 0 17px rgba(49, 139, 255, .10),
+        inset 0 1px 0 rgba(255,255,255,.05);
+}
+
+/* ICON */
+.mc-nav-icon {
+    width: 25px;
+    min-width: 25px;
+    text-align: center;
+    font-size: 17px;
+    color: #76a5d9;
+    transition: .3s ease;
+}
+
+.mc-nav-item > a:hover .mc-nav-icon {
+    color: var(--mc-cyan);
+    transform: scale(1.16) rotate(-5deg);
+    filter: drop-shadow(0 0 7px rgba(49, 217, 245, .7));
+}
+
+/* TEXT */
+.mc-nav-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    line-height: 1.2;
+}
+
+.mc-nav-km {
+    font-family: "Noto Sans Khmer", sans-serif;
+    font-size: 12px;
+    font-weight: 650;
+    color: inherit;
+}
+
+.mc-nav-en {
+    font-size: 10px;
+    color: #7791af;
+    letter-spacing: .2px;
+}
+
+/* ACTIVE MENU */
+.mc-nav-item.mc-active > a {
+    color: #fff;
+    background: linear-gradient(
+        110deg,
+        rgba(35, 125, 255, .32),
+        rgba(20, 194, 232, .12)
+    );
+    border-color: rgba(80, 164, 255, .35);
+    box-shadow:
+        0 5px 20px rgba(0, 95, 220, .18),
+        0 0 18px rgba(49, 139, 255, .13),
+        inset 0 1px 0 rgba(255,255,255,.09);
+}
+
+.mc-nav-item.mc-active > a::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 0;
+    width: 3px;
+    border-radius: 0 5px 5px 0;
+    background: linear-gradient(to bottom, #31d9f5, #318bff);
+    box-shadow: 0 0 12px #31bfff;
+}
+
+.mc-nav-item.mc-active .mc-nav-icon {
+    color: #4bdcff;
+    filter: drop-shadow(0 0 7px rgba(49, 217, 245, .65));
+}
+
+.mc-nav-item.mc-active .mc-nav-en {
+    color: #9bd7ff;
+}
+
+/* NOTIFICATION */
+.mc-notif-count {
+    min-width: 19px;
+    text-align: center;
+    box-shadow: 0 0 12px rgba(239, 68, 68, .4);
+}
+
+/* SUB-LINKS (Doctor Management sub-items) */
+.mc-sublink {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 10px;
+    border-radius: 9px;
+    text-decoration: none;
+    color: #7791af;
+    font-size: 11.5px;
+    font-weight: 500;
+    transition: .2s ease;
+}
+.mc-sublink:hover {
+    color: #fff;
+    background: rgba(49, 139, 255, .12);
+}
+.mc-sublink.active {
+    color: #4bdcff;
+}
+
+/* FOOTER */
+.mc-sidebar-foot {
+    padding: 13px 14px 17px;
+    border-top: 1px solid var(--mc-border);
+    background: rgba(0, 0, 0, .13);
+}
+
+.mc-user-card {
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    border: 1px solid rgba(130, 180, 255, .13);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, .045);
+    transition: .3s ease;
+}
+
+.mc-user-card:hover {
+    transform: translateY(-3px);
+    background: rgba(49, 139, 255, .12);
+    border-color: rgba(49, 139, 255, .3);
+    box-shadow: 0 7px 20px rgba(0, 0, 0, .2),
+                0 0 15px rgba(49, 139, 255, .12);
+}
+
+.mc-user-av {
+    width: 39px;
+    height: 39px;
+    min-width: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    object-fit: cover;
+    border-radius: 12px;
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #318bff, #17c8dc);
+    box-shadow: 0 4px 13px rgba(49, 139, 255, .3);
+}
+
+.mc-user-info {
+    min-width: 0;
+}
+
+.mc-user-name {
+    overflow: hidden;
+    color: #f1f7ff;
+    font-size: 12px;
+    font-weight: 750;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mc-user-role {
+    margin-top: 4px;
+    color: #83a1c2;
+    font-size: 10px;
+}
+
+/* MOBILE BUTTON */
+.mc-mobile-toggle {
+    display: none;
+    position: fixed;
+    z-index: 1060;
+    top: 15px;
+    left: 15px;
+    width: 43px;
+    height: 43px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(49, 139, 255, .35);
+    border-radius: 12px;
+    color: #fff;
+    background: #0b2340;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .25);
+    font-size: 20px;
+}
+
+.mc-sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1040;
+    background: rgba(0, 8, 20, .65);
+    backdrop-filter: blur(3px);
+}
+
+.mc-sidebar-overlay.show {
+    display: block;
+}
+
+/* RESPONSIVE */
+@media (max-width: 991.98px) {
+    #mc-sidebar {
+        transform: translateX(-105%);
+    }
+
+    #mc-sidebar.mc-sidebar-open {
+        transform: translateX(0);
+        box-shadow: 15px 0 55px rgba(0, 0, 0, .45);
+    }
+
+    .mc-mobile-toggle {
+        display: flex;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #mc-sidebar *,
+    #mc-sidebar *::before,
+    #mc-sidebar *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+
+<nav id="mc-sidebar">
+
+    <!-- BRAND -->
+    <div class="mc-brand">
+        <div class="mc-brand-logo">
+            <i class="bi bi-hospital-fill"></i>
+        </div>
+        <div class="mc-brand-text">
+            <div class="mc-brand-name">MedCore</div>
+            <div class="mc-brand-sub">Clinic Management</div>
+        </div>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="mc-search-wrap">
+        <div class="mc-search-inner">
+            <i class="bi bi-search"></i>
+            <input type="search"
+                   id="mcSidebarSearch"
+                   placeholder="{% trans 'Search...' %}"
+                   autocomplete="off">
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="mc-nav-scroll">
+        <ul class="list-unstyled mb-0" id="mcSidebarNav">
+
+            <!-- DASHBOARD -->
+            <li class="mc-nav-item {% if ns == 'dashboard' %}mc-active{% endif %}"
+                data-delay="0">
+                <a href="{% url 'dashboard:index' %}">
+                    <i class="bi bi-grid-fill mc-nav-icon"></i>
+                    <div class="mc-nav-text">
+                        <span class="mc-nav-km">ផ្ទាំងព្រឹត្តិការ</span>
+                        <span class="mc-nav-en">Dashboard</span>
+                    </div>
+                </a>
+            </li>
+
+            <!-- CLINICAL -->
+            <li class="mc-section-label">{% trans "Clinical" %}</li>
+
+            <li class="mc-nav-item {% if ns == 'patients' %}mc-active{% endif %}" data-delay="1">
+                <a href="{% url 'patients:list' %}">
+                    <i class="bi bi-people-fill mc-nav-icon"></i>
+                    <div class="mc-nav-text">
+                        <span class="mc-nav-km">អ្នកជំងឺ</span>
+                        <span class="mc-nav-en">Patients</span>
+                    </div>
+                </a>
+            </li>
+
+            <li class="mc-nav-item {% if ns == 'appointments' %}mc-active{% endif %}" data-delay="2">
+                <a href="{% url 'appointments:list' %}">
+                    <i class="bi bi-calendar3-fill mc-nav-icon"></i>
+                    <div class="mc-nav-text">
+                        <span class="mc-nav-km">ការណាត់ជួប</span>
+                        <span class="mc-nav-en">Appointments</span>
+                    </div>
+                </a>
+            </li>
+
+            <li class="mc-nav-item {% if ns == 'encounters' or ns == 'medical_records' %}mc-active{% endif %}" data-delay="3">
+                <a href="{% url 'encounters:list' %}">
+                    <i class="bi bi-clipboard2-heart-fill mc-nav-icon"></i>
+                    <div class="mc-nav-text">
+                        <span class="mc-nav-km">ការពិគ្រោះ</span>
+                        <span class="mc-nav-en">Consultations</span>
+                    </div>
+                </a>
+            </li>
+
+            <li class="mc-nav-item {% if ns == 'prescriptions' %}mc-active{% endif %}" data-delay="4">
+                <a href="{% url 'prescriptions:list' %}">
+                    <i class="bi bi-bandaid-fill mc-nav-icon"></i>
+                    <div class="mc-nav-text">
+                        <span class="mc-nav-km">វេជ្ជបញ្ជា</span>
+                        <span class="mc-nav-en">Prescriptions</span>
+                    </div>
+                </a>
+            </li>
+
+            <li class="mc-nav-item {% if ns == 'laboratory' %}mc-active{% endif %}" data-delay="5">
+                <a href="{% url 'laboratory:order_list' %}">
+                    <i class="bi bi-eyedropper-fill mc-nav-icon"></i>
+                    <div class="mc-nav-text">
+                        <span class="mc-nav-km">មន្ទីរពិសោធន៍</span>
+                        <span class="mc-nav-en">Laboratory</span>
+                    </div>
+                </a>
+            </li>
+
+            <!-- OPERATIONS -->
+            <li class="mc-section-label">{% trans "Operations" %}</li>
+
+            <li class="mc-nav-item {% if ns == 'pharmacy' %}mc-active{% endif %}" data-delay="6">
+                <a href="{% url 'pharmacy:medicine_list' %}">
+                    <i class="bi bi-capsule-pill mc-nav-icon"></i>
+                    <div class="mc-nav-text">
+                        <span class="mc-nav-km">ឱសថស្ថាន</span>
+                        <span class="mc-nav-en">Pharmacy</span>
+                    </div>
+                </a>
+            </li>
+
+            <li class="mc-nav-item {% if ns == 'billing' or ns == 'payments' %}mc-active{% endif %}" data-delay="7">
+                <a href="{% url 'billing:list' %}">
+                    <i class="bi bi-receipt-cutoff mc-nav-icon"></i>
+                    <div class="mc-nav-text">
+                        <span class="mc-nav-km">វិក្កយបត្រ</span>
+                        <span class="mc-nav-en">Billing</span>
+                    </div>
+                </a>
+            </li>
+
+            {% if u.is_admin or u.is_pharmacist %}
+            <li class="mc-nav-item" data-delay="8">
+                <a href="{% url 'pharmacy:supplier_list' %}">
+                    <i class="bi bi-box-seam-fill mc-nav-icon"></i>
+                    <div class="mc-nav-text">
+                        <span class="mc-nav-km">ស្តុកទំនិញ</span>
+                        <span class="mc-nav-en">Inventory</span>
+                    </div>
+                </a>
+            </li>
+            {% endif %}
+
+            <!-- STAFF -->
+            <li class="mc-section-label">{% trans "Staff" %}</li>
+
+            {# Doctors — main link #}
+            <li class="mc-nav-item {% if ns == 'doctors' %}mc-active{% endif %}" data-delay="9">
+                <a href="{% url 'doctors:list' %}">
+                    <i class="bi bi-person-badge-fill mc-nav-icon"></i>
+                    <div class="mc-nav-text">
+                        <span class="mc-nav-km">គ្រប់គ្រងវេជ្ជបណ្ឌិត</span>
+                        <span class="mc-nav-en">Doctor Management</span>
+                    </div>
+                </a>
+            </li>
+
+            {# Doctor sub-items #}
+            <li style="margin-left:12px;margin-bottom:2px;">
+                <a href="{% url 'doctors:list' %}" class="mc-sublink {% if ns == 'doctors' %}active{% endif %}">
+                    <i class="bi bi-list-ul" style="font-size:13px;width:18px;text-align:center;"></i>
+                    <span>Doctor List</span>
+                </a>
+            </li>
+
+            {% if u.is_admin %}
+            <li style="margin-left:12px;margin-bottom:2px;">
+                <a href="{% url 'doctors:create' %}" class="mc-sublink">
+                    <i class="bi bi-person-plus-fill" style="font-size:13px;width:18px;text-align:center;color:#22c55e;"></i>
+                    <span>Add New Doctor</span>
+                </a>
+            </li>
+            <li style="margin-left:12px;margin-bottom:2px;">
+                <a href="{% url 'doctors:list' %}?status=active" class="mc-sublink">
+                    <i class="bi bi-check-circle-fill" style="font-size:13px;width:18px;text-align:center;color:#22c55e;"></i>
+                    <span>Active Doctors</span>
+                </a>
+            </li>
+            <li style="margin-left:12px;margin-bottom:2px;">
+                <a href="{% url 'doctors:list' %}?status=inactive" class="mc-sublink">
+                    <i class="bi bi-dash-circle-fill" style="font-size:13px;width:18px;text-align:center;color:#ef4444;"></i>
+                    <span>Inactive Doctors</span>
+                </a>
+            </li>
+            {% endif %}
+
+            {# Departments #}
+            {% if u.is_admin %}
+            <li class="mc-nav-item {% if ns == 'departments' %}mc-active{% endif %}" data-delay="10" style="margin-top:2px;">
+                <a href="{% url 'departments:list' %}">
+                    <i class="bi bi-building-fill mc-nav-icon"></i>
+                    <div class="mc-nav-text">
+                        <span class="mc-nav-km">នាយកដ្ឋាន</span>
+                        <span class="mc-nav-en">Departments</span>
+                    </div>
+                </a>
+            </li>
+            {% endif %}
+
+            <!-- MANAGEMENT -->
+            {% if u.is_admin %}
+            <li class="mc-section-label">{% trans "Management" %}</li>
+
+            <li class="mc-nav-item {% if ns == 'reports' %}mc-active{% endif %}" data-delay="11">
+                <a href="{% url 'reports:financial' %}">
+                    <i class="bi bi-graph-up-arrow mc-nav-icon"></i>
+                    <div class="mc-nav-text">
+                        <span class="mc-nav-km">របាយការណ៍</span>
+                        <span class="mc-nav-en">Reports</span>
+                    </div>
+                </a>
+            </li>
+
+            <li class="mc-nav-item {% if ns == 'notifications' %}mc-active{% endif %}" data-delay="12">
+                <a href="{% url 'notifications:list' %}">
+                    <i class="bi bi-bell-fill mc-nav-icon"></i>
+                    <div class="mc-nav-text">
+                        <span class="mc-nav-km">ការជូនដំណឹង</span>
+                        <span class="mc-nav-en">Notifications</span>
+                    </div>
+                    <span class="ms-auto mc-notif-count"
+                          id="sidebar-notif-count"
+                          style="display:none;font-size:.6rem;background:#ef4444;color:#fff;border-radius:10px;padding:1px 6px;"></span>
+                </a>
+            </li>
+
+            <li class="mc-nav-item {% if ns == 'audit_logs' %}mc-active{% endif %}" data-delay="13">
+                <a href="{% url 'audit_logs:list' %}">
+                    <i class="bi bi-clock-history mc-nav-icon"></i>
+                    <div class="mc-nav-text">
+                        <span class="mc-nav-km">ប្រតិបត្តិការ</span>
+                        <span class="mc-nav-en">Activity Logs</span>
+                    </div>
+                </a>
+            </li>
+
+            {% if u.is_staff %}
+            <li class="mc-nav-item" data-delay="14">
+                <a href="{% url 'admin:index' %}">
+                    <i class="bi bi-gear-fill mc-nav-icon"></i>
+                    <div class="mc-nav-text">
+                        <span class="mc-nav-km">ការកំណត់</span>
+                        <span class="mc-nav-en">Settings</span>
+                    </div>
+                </a>
+            </li>
+            {% endif %}
+            {% endif %}
+
+            <!-- SIGN OUT -->
+            <li class="mc-section-label">&nbsp;</li>
+
+            <li class="mc-nav-item" data-delay="14">
+                <a href="{% url 'accounts:logout' %}"
+                   id="mc-sidebar-logout"
+                   data-confirm="{% trans 'Are you sure you want to logout?' %}">
+                    <i class="bi bi-box-arrow-right mc-nav-icon"></i>
+                    <div class="mc-nav-text">
+                        <span class="mc-nav-km">ចាកចេញ</span>
+                        <span class="mc-nav-en">Sign Out</span>
+                    </div>
+                </a>
+            </li>
+
+        </ul>
+    </div>
+
+    <!-- USER FOOTER -->
+    <div class="mc-sidebar-foot">
+        <a href="{% url 'accounts:profile' %}"
+           class="mc-user-card text-decoration-none">
+
+            {% if u.profile_picture %}
+                <img src="{{ u.profile_picture.url }}"
+                     class="mc-user-av"
+                     alt="Profile">
+            {% else %}
+                <div class="mc-user-av">
+                    {{ u.first_name|first|upper|default:"U" }}
+                </div>
+            {% endif %}
+
+            <div class="mc-user-info">
+                <div class="mc-user-name">
+                    {{ u.get_full_name|default:u.username }}
+                </div>
+                <div class="mc-user-role">
+                    {{ u.get_role_display }}
+                </div>
+            </div>
+
+            <i class="bi bi-chevron-right ms-auto"
+               style="color:#6e91b8;font-size:12px;"></i>
+        </a>
+    </div>
+
+</nav>
+
+<!-- MOBILE TOGGLE -->
+<button type="button"
+        class="mc-mobile-toggle"
+        id="mcSidebarToggle"
+        aria-label="Toggle sidebar"
+        aria-controls="mc-sidebar"
+        aria-expanded="false">
+    <i class="bi bi-list"></i>
+</button>
+
+<div class="mc-sidebar-overlay" id="mcSidebarOverlay"></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const sidebar = document.getElementById("mc-sidebar");
+    const toggle = document.getElementById("mcSidebarToggle");
+    const overlay = document.getElementById("mcSidebarOverlay");
+    const search = document.getElementById("mcSidebarSearch");
+    const nav = document.getElementById("mcSidebarNav");
+
+    /* MOBILE SIDEBAR */
+    function openSidebar() {
+        sidebar.classList.add("mc-sidebar-open");
+        overlay.classList.add("show");
+        toggle.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeSidebar() {
+        sidebar.classList.remove("mc-sidebar-open");
+        overlay.classList.remove("show");
+        toggle.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+    }
+
+    if (toggle && sidebar && overlay) {
+        toggle.addEventListener("click", function () {
+            if (sidebar.classList.contains("mc-sidebar-open")) {
+                closeSidebar();
+            } else {
+                openSidebar();
+            }
+        });
+
+        overlay.addEventListener("click", closeSidebar);
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") closeSidebar();
+        });
+
+        window.addEventListener("resize", function () {
+            if (window.innerWidth > 991) closeSidebar();
+        });
+    }
+
+    /* LIVE SEARCH */
+    if (search && nav) {
+        search.addEventListener("input", function () {
+            const keyword = this.value.trim().toLocaleLowerCase();
+
+            nav.querySelectorAll(".mc-nav-item").forEach(function (item) {
+                const text = item.textContent.toLocaleLowerCase();
+                item.style.display = text.includes(keyword) ? "" : "none";
+            });
+
+            nav.querySelectorAll(".mc-section-label").forEach(function (label) {
+                let next = label.nextElementSibling;
+                let hasVisibleItem = false;
+
+                while (next && !next.classList.contains("mc-section-label")) {
+                    if (next.classList.contains("mc-nav-item") &&
+                        next.style.display !== "none") {
+                        hasVisibleItem = true;
+                    }
+                    next = next.nextElementSibling;
+                }
+
+                label.style.display = hasVisibleItem ? "" : "none";
+            });
+        });
+    }
+
+    /* LOGOUT CONFIRMATION */
+    const logout = document.getElementById("mc-sidebar-logout");
+
+    if (logout) {
+        logout.addEventListener("click", function (event) {
+            const message = this.dataset.confirm || "Are you sure?";
+
+            if (!window.confirm(message)) {
+                event.preventDefault();
+            }
+        });
+    }
+
+});
+</script>
+
+{% endwith %}

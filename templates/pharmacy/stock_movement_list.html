@@ -1,0 +1,76 @@
+﻿{% extends "base/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Stock Movements" %} — MedCore{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+  <div>
+    <h4 class="mc-page-title mb-0">{% trans "Stock Movements" %}</h4>
+    <p class="mc-page-date mb-0" style="font-family:'Noto Sans Khmer',sans-serif;">ប្រវត្តិស្តុក</p>
+  </div>
+</div>
+
+<div class="mc-panel mb-3">
+  <form method="get" style="padding:.8rem 1.2rem;">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-4">
+        <input type="text" name="q" value="{{ q }}" placeholder="{% trans 'Search medicine name...' %}"
+               style="width:100%;padding:7px 12px;border:1.5px solid #E8EEF6;border-radius:9px;font-size:.82rem;outline:none;">
+      </div>
+      <div class="col-md-3">
+        <select name="type" style="width:100%;padding:7px 10px;border:1.5px solid #E8EEF6;border-radius:9px;font-size:.82rem;">
+          <option value="">{% trans "All Types" %}</option>
+          {% for val, lbl in movement_types %}
+          <option value="{{ val }}" {% if sel_type == val %}selected{% endif %}>{{ lbl }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary btn-sm px-4">{% trans "Filter" %}</button>
+        <a href="{% url 'pharmacy:stock_movements' %}" class="btn btn-outline-secondary btn-sm px-3">{% trans "Clear" %}</a>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="mc-panel">
+  <div class="table-responsive">
+    <table class="mc-table">
+      <thead>
+        <tr>
+          <th>{% trans "Type" %}</th>
+          <th>{% trans "Medicine" %}</th>
+          <th>{% trans "Batch" %}</th>
+          <th>{% trans "Quantity" %}</th>
+          <th>{% trans "Reference" %}</th>
+          <th>{% trans "By" %}</th>
+          <th>{% trans "Date" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for mv in movements %}
+        <tr>
+          <td>
+            <span class="mc-badge {% if mv.movement_type == 'receipt' %}mc-badge-completed{% elif mv.movement_type == 'dispense' %}mc-badge-cancelled{% else %}mc-badge-draft{% endif %}">
+              {{ mv.get_movement_type_display }}
+            </span>
+          </td>
+          <td>
+            <a href="{% url 'pharmacy:medicine_detail' mv.medicine.pk %}" style="font-weight:600;font-size:.8rem;color:#0f172a;text-decoration:none;">{{ mv.medicine.name }}</a>
+          </td>
+          <td style="font-size:.76rem;font-family:monospace;">{{ mv.batch.batch_number|default:"—" }}</td>
+          <td style="font-weight:700;font-size:.8rem;{% if mv.quantity < 0 %}color:#dc2626;{% else %}color:#059669;{% endif %}">
+            {% if mv.quantity > 0 %}+{% endif %}{{ mv.quantity }}
+          </td>
+          <td style="font-size:.76rem;color:#64748b;">{{ mv.reference|default:"—" }}</td>
+          <td style="font-size:.76rem;">{{ mv.performed_by.get_full_name|default:"System" }}</td>
+          <td style="font-size:.76rem;color:#94a3b8;">{{ mv.created_at|date:"M j, Y H:i" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7"><div class="mc-empty"><i class="bi bi-arrow-left-right" style="color:#dbeafe;"></i><p>{% trans "No movements found." %}</p></div></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if page_obj.has_other_pages %}<div style="padding:.75rem 1.2rem;border-top:1px solid #F1F5F9;">{% include "base/pagination.html" %}</div>{% endif %}
+</div>
+{% endblock %}

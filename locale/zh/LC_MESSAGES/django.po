@@ -1,0 +1,253 @@
+# Chinese (Simplified) translation for MediCare Clinic Management System
+# Copyright (C) 2025 MediCare Clinic
+msgid ""
+msgstr ""
+"Project-Id-Version: MediCare Clinic 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-01-01 00:00+0000\n"
+"PO-Revision-Date: 2025-01-01 00:00+0000\n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Dashboard"
+msgstr "仪表板"
+
+msgid "Patients"
+msgstr "患者"
+
+msgid "Appointments"
+msgstr "预约"
+
+msgid "Doctors"
+msgstr "医生"
+
+msgid "Departments"
+msgstr "科室"
+
+msgid "Encounters"
+msgstr "就诊记录"
+
+msgid "Medical Records"
+msgstr "病历"
+
+msgid "Prescriptions"
+msgstr "处方"
+
+msgid "Pharmacy"
+msgstr "药房"
+
+msgid "Laboratory"
+msgstr "化验室"
+
+msgid "Billing"
+msgstr "账单"
+
+msgid "Payments"
+msgstr "付款"
+
+msgid "Reports"
+msgstr "报告"
+
+msgid "Notifications"
+msgstr "通知"
+
+msgid "Audit Logs"
+msgstr "审计日志"
+
+msgid "Users"
+msgstr "用户"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Sign In"
+msgstr "登录"
+
+msgid "Logout"
+msgstr "退出"
+
+msgid "Profile"
+msgstr "个人资料"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Search"
+msgstr "搜索"
+
+msgid "Add Patient"
+msgstr "添加患者"
+
+msgid "Book Appointment"
+msgstr "预约挂号"
+
+msgid "Total Patients"
+msgstr "患者总数"
+
+msgid "Today's Appointments"
+msgstr "今日预约"
+
+msgid "Available Doctors"
+msgstr "在岗医生"
+
+msgid "Today's Revenue"
+msgstr "今日收入"
+
+msgid "Pending Lab Orders"
+msgstr "待处理化验单"
+
+msgid "Low Stock Medicines"
+msgstr "库存不足药品"
+
+msgid "MediCare Clinic"
+msgstr "美迪康诊所"
+
+msgid "Your Health, Our Priority"
+msgstr "您的健康，我们的首要任务"
+
+msgid "English"
+msgstr "英文"
+
+msgid "ភាសាខ្មែរ"
+msgstr "高棉语"
+
+msgid "中文"
+msgstr "中文"
+
+msgid "Français"
+msgstr "法文"
+
+msgid "Back"
+msgstr "返回"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "View"
+msgstr "查看"
+
+msgid "Create"
+msgstr "新建"
+
+msgid "Update"
+msgstr "更新"
+
+msgid "Patient"
+msgstr "患者"
+
+msgid "Doctor"
+msgstr "医生"
+
+msgid "Date"
+msgstr "日期"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "Name"
+msgstr "姓名"
+
+msgid "Phone"
+msgstr "电话"
+
+msgid "Email"
+msgstr "电子邮件"
+
+msgid "Address"
+msgstr "地址"
+
+msgid "Gender"
+msgstr "性别"
+
+msgid "Male"
+msgstr "男"
+
+msgid "Female"
+msgstr "女"
+
+msgid "Other"
+msgstr "其他"
+
+msgid "Blood Type"
+msgstr "血型"
+
+msgid "Age"
+msgstr "年龄"
+
+msgid "Invoice"
+msgstr "发票"
+
+msgid "Total"
+msgstr "合计"
+
+msgid "Paid"
+msgstr "已付款"
+
+msgid "Balance Due"
+msgstr "待付余额"
+
+msgid "Payment"
+msgstr "付款"
+
+msgid "Cash"
+msgstr "现金"
+
+msgid "Card"
+msgstr "银行卡"
+
+msgid "Staff Login"
+msgstr "员工登录"
+
+msgid "Home"
+msgstr "首页"
+
+msgid "About Us"
+msgstr "关于我们"
+
+msgid "Services"
+msgstr "服务项目"
+
+msgid "Contact"
+msgstr "联系我们"
+
+msgid "Privacy Policy"
+msgstr "隐私政策"
+
+msgid "Quick Links"
+msgstr "快速链接"
+
+msgid "Contact Info"
+msgstr "联系信息"
+
+msgid "Opening Hours"
+msgstr "营业时间"
+
+msgid "Phnom Penh, Cambodia"
+msgstr "柬埔寨金边"
+
+msgid "Mon – Fri: 8:00 AM – 6:00 PM"
+msgstr "周一至周五：上午8:00 – 下午6:00"
+
+msgid "Saturday: 8:00 AM – 12:00 PM"
+msgstr "周六：上午8:00 – 中午12:00"
+
+msgid "Sunday: Closed"
+msgstr "周日：休息"
+
+msgid "All rights reserved."
+msgstr "版权所有。"
+
+msgid "Providing quality healthcare services to our community."
+msgstr "为社区提供优质的医疗服务。"
+
+msgid "MediCare Clinic Management"
+msgstr "美迪康诊所管理系统"

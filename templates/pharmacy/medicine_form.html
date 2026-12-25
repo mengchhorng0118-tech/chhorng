@@ -1,0 +1,38 @@
+﻿{% extends "base/base.html" %}
+{% load i18n %}
+{% block title %}{{ page_title }} — MedCore{% endblock %}
+{% block content %}
+<nav style="font-size:.76rem;color:#94a3b8;margin-bottom:1.2rem;display:flex;align-items:center;gap:5px;">
+  <a href="{% url 'pharmacy:medicine_list' %}" style="color:#2563eb;">{% trans "Medicines" %}</a>
+  <i class="bi bi-chevron-right" style="font-size:.6rem;"></i>
+  <span>{{ page_title }}</span>
+</nav>
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="mc-panel">
+      <div style="padding:1.2rem 1.5rem .8rem;border-bottom:1px solid #F1F5F9;">
+        <h5 style="font-weight:700;color:#0f172a;margin:0;">{{ page_title }}</h5>
+      </div>
+      <div style="padding:1.5rem;">
+        <form method="post" novalidate>{% csrf_token %}
+          <div class="row g-3">
+            {% for field in form %}
+            <div class="col-md-{% if field.field.widget.input_type == 'textarea' %}12{% else %}6{% endif %}">
+              <label style="font-size:.74rem;font-weight:600;color:#475569;display:block;margin-bottom:.3rem;">
+                {{ field.label }}{% if field.field.required %} <span style="color:#dc2626;">*</span>{% endif %}
+              </label>
+              {{ field }}
+              {% if field.errors %}<div style="font-size:.7rem;color:#dc2626;margin-top:.2rem;">{{ field.errors.0 }}</div>{% endif %}
+            </div>
+            {% endfor %}
+          </div>
+          <div style="display:flex;gap:.7rem;margin-top:1.5rem;padding-top:1rem;border-top:1px solid #F1F5F9;">
+            <button type="submit" class="mc-cta-btn"><i class="bi bi-check-lg me-1"></i>{% trans "Save" %}</button>
+            <a href="{% url 'pharmacy:medicine_list' %}" style="display:inline-flex;align-items:center;gap:5px;padding:7px 16px;border-radius:9px;border:1.5px solid #E8EEF6;color:#64748b;font-size:.78rem;font-weight:600;text-decoration:none;">{% trans "Cancel" %}</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,217 @@
+# Khmer translation for MediCare Clinic Management System
+# Copyright (C) 2025 MediCare Clinic
+msgid ""
+msgstr ""
+"Project-Id-Version: MediCare Clinic 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-01-01 00:00+0000\n"
+"PO-Revision-Date: 2025-01-01 00:00+0000\n"
+"Language: km\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Dashboard"
+msgstr "ផ្ទាំងគ្រប់គ្រង"
+
+msgid "Patients"
+msgstr "អ្នកជំងឺ"
+
+msgid "Appointments"
+msgstr "ការណាត់ជួប"
+
+msgid "Doctors"
+msgstr "វេជ្ជបណ្ឌិត"
+
+msgid "Departments"
+msgstr "នាយកដ្ឋាន"
+
+msgid "Encounters"
+msgstr "ការជួបពិគ្រោះ"
+
+msgid "Medical Records"
+msgstr "កំណត់ត្រាវេជ្ជសាស្ត្រ"
+
+msgid "Prescriptions"
+msgstr "វេជ្ជបញ្ជា"
+
+msgid "Pharmacy"
+msgstr "ឱសថស្ថាន"
+
+msgid "Laboratory"
+msgstr "មន្ទីរពិសោធន៍"
+
+msgid "Billing"
+msgstr "វិក្កយបត្រ"
+
+msgid "Payments"
+msgstr "ការទូទាត់"
+
+msgid "Reports"
+msgstr "របាយការណ៍"
+
+msgid "Notifications"
+msgstr "ការជូនដំណឹង"
+
+msgid "Audit Logs"
+msgstr "កំណត់ហេតុ"
+
+msgid "Users"
+msgstr "អ្នកប្រើ"
+
+msgid "Settings"
+msgstr "ការកំណត់"
+
+msgid "Sign In"
+msgstr "ចូល"
+
+msgid "Logout"
+msgstr "ចាកចេញ"
+
+msgid "Profile"
+msgstr "ប្រវត្តិរូប"
+
+msgid "Save"
+msgstr "រក្សាទុក"
+
+msgid "Cancel"
+msgstr "បោះបង់"
+
+msgid "Search"
+msgstr "ស្វែងរក"
+
+msgid "Add Patient"
+msgstr "បន្ថែមអ្នកជំងឺ"
+
+msgid "Book Appointment"
+msgstr "ណាត់ជួប"
+
+msgid "Total Patients"
+msgstr "អ្នកជំងឺសរុប"
+
+msgid "Today's Appointments"
+msgstr "ការណាត់ជួបថ្ងៃនេះ"
+
+msgid "Available Doctors"
+msgstr "វេជ្ជបណ្ឌិតដែលមាន"
+
+msgid "Today's Revenue"
+msgstr "ចំណូលថ្ងៃនេះ"
+
+msgid "Pending Lab Orders"
+msgstr "បញ្ជាទិញមន្ទីរពិសោធន៍នៅ"
+
+msgid "Low Stock Medicines"
+msgstr "ឱសថស្តុកទាប"
+
+msgid "MediCare Clinic"
+msgstr "គ្លីនិក MediCare"
+
+msgid "Your Health, Our Priority"
+msgstr "សុខភាពរបស់អ្នក គឺជាអាទិភាពរបស់យើង"
+
+msgid "English"
+msgstr "English"
+
+msgid "ភាសាខ្មែរ"
+msgstr "ភាសាខ្មែរ"
+
+msgid "Back"
+msgstr "ត្រឡប់"
+
+msgid "Edit"
+msgstr "កែប្រែ"
+
+msgid "Delete"
+msgstr "លុប"
+
+msgid "View"
+msgstr "មើល"
+
+msgid "Create"
+msgstr "បង្កើត"
+
+msgid "Update"
+msgstr "ធ្វើបច្ចុប្បន្នភាព"
+
+msgid "Patient"
+msgstr "អ្នកជំងឺ"
+
+msgid "Doctor"
+msgstr "វេជ្ជបណ្ឌិត"
+
+msgid "Date"
+msgstr "កាលបរិច្ឆេទ"
+
+msgid "Status"
+msgstr "ស្ថានភាព"
+
+msgid "Name"
+msgstr "ឈ្មោះ"
+
+msgid "Phone"
+msgstr "ទូរស័ព្ទ"
+
+msgid "Email"
+msgstr "អ៊ីមែល"
+
+msgid "Address"
+msgstr "អាសយដ្ឋាន"
+
+msgid "Gender"
+msgstr "យេនឌ័រ"
+
+msgid "Male"
+msgstr "ប្រុស"
+
+msgid "Female"
+msgstr "ស្រី"
+
+msgid "Other"
+msgstr "ផ្សេងទៀត"
+
+msgid "Blood Type"
+msgstr "ក្រុមឈាម"
+
+msgid "Age"
+msgstr "អាយុ"
+
+msgid "Invoice"
+msgstr "វិក្កយបត្រ"
+
+msgid "Total"
+msgstr "សរុប"
+
+msgid "Paid"
+msgstr "បានបង់"
+
+msgid "Balance Due"
+msgstr "ប្រាក់នៅ"
+
+msgid "Payment"
+msgstr "ការទូទាត់"
+
+msgid "Cash"
+msgstr "សាច់ប្រាក់"
+
+msgid "Card"
+msgstr "កាតឥណទាន"
+
+msgid "Staff Login"
+msgstr "ចូលសម្រាប់បុគ្គលិក"
+
+msgid "Home"
+msgstr "ទំព័រដើម"
+
+msgid "About Us"
+msgstr "អំពីយើង"
+
+msgid "Services"
+msgstr "សេវាកម្ម"
+
+msgid "Contact"
+msgstr "ទំនាក់ទំនង"
+
+msgid "Privacy Policy"
+msgstr "គោលការណ៍ឯកជនភាព"

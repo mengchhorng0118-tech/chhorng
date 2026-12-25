@@ -1,0 +1,471 @@
+{% extends "base/public_base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Our Doctors" %} — MedCore{% endblock %}
+
+{% block extra_css %}
+<style>
+/* ═══════════════════════════════════════════
+   PUBLIC DOCTORS PAGE — PREMIUM DESIGN
+═══════════════════════════════════════════ */
+.docs-hero {
+  background: linear-gradient(135deg, #f0f7ff 0%, #e8f4fd 100%);
+  padding: 3.5rem 0 2.5rem;
+  text-align: center;
+}
+.docs-hero-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: .6rem;
+  letter-spacing: -.02em;
+}
+.docs-hero-sub {
+  font-size: 1rem;
+  color: #64748b;
+  margin-bottom: 0;
+}
+
+/* Filter bar */
+.docs-filter-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+.docs-filter-select {
+  padding: 9px 16px;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 10px;
+  font-size: .84rem;
+  color: #334155;
+  background: #fff;
+  outline: none;
+  min-width: 200px;
+  cursor: pointer;
+  transition: border-color .15s;
+}
+.docs-filter-select:focus { border-color: #2563eb; }
+
+/* Admin bar */
+.docs-admin-bar {
+  background: linear-gradient(90deg, #1e3a8a, #2563eb);
+  border-radius: 12px;
+  padding: .7rem 1.2rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.docs-admin-bar-title {
+  color: #fff;
+  font-size: .82rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.docs-admin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 16px;
+  border-radius: 9px;
+  font-size: .78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all .15s;
+  border: none;
+  cursor: pointer;
+}
+.docs-admin-btn-white {
+  background: rgba(255,255,255,.18);
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,.35);
+}
+.docs-admin-btn-white:hover { background: rgba(255,255,255,.28); color: #fff; }
+.docs-admin-btn-green {
+  background: #059669;
+  color: #fff;
+}
+.docs-admin-btn-green:hover { background: #047857; color: #fff; }
+
+/* Doctor card */
+.doc-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 2rem 1.5rem 1.3rem;
+  text-align: center;
+  border: 1.5px solid #F1F5F9;
+  box-shadow: 0 2px 8px rgba(30,58,138,.06), 0 0 0 0 transparent;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.doc-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 32px rgba(37,99,235,.14);
+  border-color: #bfdbfe;
+}
+.doc-card.doc-inactive {
+  opacity: .7;
+  border-color: #fecaca;
+}
+.doc-card.doc-inactive::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg, transparent, transparent 8px,
+    rgba(220,38,38,.03) 8px, rgba(220,38,38,.03) 16px
+  );
+  pointer-events: none;
+  border-radius: 18px;
+}
+
+/* Status badge on card */
+.doc-status-badge {
+  position: absolute;
+  top: 12px; left: 12px;
+  font-size: .6rem;
+  font-weight: 700;
+  border-radius: 20px;
+  padding: 2px 9px;
+}
+.doc-status-active   { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
+.doc-status-inactive { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+
+/* Admin controls overlay */
+.doc-admin-controls {
+  position: absolute;
+  top: 10px; right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  opacity: 0;
+  transform: translateX(8px);
+  transition: opacity .18s, transform .18s;
+}
+.doc-card:hover .doc-admin-controls { opacity: 1; transform: translateX(0); }
+
+.doc-ctrl-btn {
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .78rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all .12s;
+}
+.doc-ctrl-edit   { background: #eff6ff; color: #2563eb; }
+.doc-ctrl-edit:hover { background: #dbeafe; }
+.doc-ctrl-toggle { background: #f0fdf4; color: #059669; }
+.doc-ctrl-toggle:hover { background: #dcfce7; }
+.doc-ctrl-toggle-off { background: #fef2f2; color: #dc2626; }
+.doc-ctrl-toggle-off:hover { background: #fee2e2; }
+
+/* Photo */
+.doc-photo-wrap {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  margin: 0 auto 1.1rem;
+  position: relative;
+  flex-shrink: 0;
+}
+.doc-photo {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #EFF6FF;
+  box-shadow: 0 4px 14px rgba(37,99,235,.18);
+}
+.doc-photo-initials {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; font-weight: 800; color: #fff;
+  border: 3px solid #EFF6FF;
+  box-shadow: 0 4px 14px rgba(37,99,235,.18);
+}
+.doc-photo-wrap::after {
+  content: '';
+  position: absolute;
+  bottom: 2px; right: 2px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+.doc-online::after { background: #22c55e; }
+.doc-offline::after { background: #94a3b8; }
+
+/* Card text */
+.doc-name {
+  font-size: .95rem; font-weight: 800; color: #0f172a;
+  margin-bottom: .3rem; line-height: 1.3;
+}
+.doc-spec {
+  font-size: .72rem; font-weight: 700;
+  color: #2563eb; background: #eff6ff;
+  border-radius: 20px; padding: 3px 11px;
+  display: inline-block; margin-bottom: .5rem;
+}
+.doc-dept {
+  font-size: .74rem; color: #64748b;
+  margin-bottom: .3rem;
+}
+.doc-fee {
+  font-size: .72rem; color: #94a3b8;
+  margin-bottom: .9rem;
+}
+
+/* Book button */
+.doc-book-btn {
+  display: block;
+  padding: 9px;
+  border-radius: 10px;
+  font-size: .78rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: all .15s;
+  margin-top: auto;
+  border: 2px solid #2563eb;
+  color: #2563eb;
+  background: transparent;
+}
+.doc-book-btn:hover {
+  background: #2563eb;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* Section divider */
+.docs-section-label {
+  font-size: .68rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  margin: 2rem 0 .75rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.docs-section-label::before {
+  content: '';
+  width: 3px; height: 14px;
+  background: #2563eb;
+  border-radius: 2px;
+}
+.docs-section-label::after {
+  content: '';
+  flex: 1; height: 1px;
+  background: #E8EEF6;
+}
+
+/* Stats bar */
+.docs-stats {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.docs-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.docs-stat-num {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1;
+}
+.docs-stat-lbl {
+  font-size: .64rem;
+  color: rgba(255,255,255,.65);
+  margin-top: 1px;
+}
+
+/* Empty state */
+.docs-empty {
+  text-align: center;
+  padding: 4rem 1rem;
+  color: #cbd5e1;
+}
+.docs-empty i { font-size: 3.5rem; display: block; margin-bottom: 1rem; }
+.docs-empty p { font-size: .9rem; color: #94a3b8; }
+</style>
+{% endblock %}
+
+{% block content %}
+
+{# ── Hero section ── #}
+<section class="docs-hero">
+  <div class="container">
+    <h1 class="docs-hero-title">{% trans "Our Medical Team" %}</h1>
+    <p class="docs-hero-sub">{% trans "Expert doctors committed to your health" %}</p>
+  </div>
+</section>
+
+<section class="py-5" style="background:#F0F7FF;min-height:60vh;">
+  <div class="container">
+
+    {# ── Admin management bar (logged-in admins only) ── #}
+    {% if is_admin_view %}
+    <div class="docs-admin-bar mb-4">
+      <div class="docs-admin-bar-title">
+        <i class="bi bi-shield-check-fill"></i>
+        {% trans "Admin Mode — Manage Doctors" %}
+        <span style="background:rgba(255,255,255,.18);border-radius:20px;padding:2px 10px;font-size:.64rem;margin-left:4px;">
+          {{ doctors|length }} {% trans "doctors" %}
+        </span>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <div class="docs-stats">
+          <div class="docs-stat">
+            <span class="docs-stat-num">{{ doctors|length }}</span>
+            <span class="docs-stat-lbl">{% trans "Total" %}</span>
+          </div>
+        </div>
+        <a href="{% url 'doctors:list' %}" class="docs-admin-btn docs-admin-btn-white">
+          <i class="bi bi-layout-text-window"></i> {% trans "Dashboard View" %}
+        </a>
+        <a href="{% url 'doctors:create' %}" class="docs-admin-btn docs-admin-btn-green">
+          <i class="bi bi-person-plus-fill"></i> {% trans "Add New Doctor" %}
+        </a>
+      </div>
+    </div>
+    {% endif %}
+
+    {# ── Filter bar ── #}
+    <div class="docs-filter-wrap">
+      <form method="get" class="d-flex align-items-center gap-2 flex-wrap">
+        <select name="department" class="docs-filter-select" onchange="this.form.submit()">
+          <option value="">{% trans "All Departments" %}</option>
+          {% for dept in departments %}
+          <option value="{{ dept.pk }}"
+            {% if request.GET.department == dept.pk|stringformat:"s" %}selected{% endif %}>
+            {{ dept.name }}
+          </option>
+          {% endfor %}
+        </select>
+        {% if request.GET.department %}
+        <a href="{% url 'public:doctors' %}" style="font-size:.78rem;color:#94a3b8;text-decoration:none;">
+          <i class="bi bi-x-circle me-1"></i>{% trans "Clear filter" %}
+        </a>
+        {% endif %}
+      </form>
+      <div style="font-size:.78rem;color:#94a3b8;">
+        {{ doctors|length }} {% trans "doctors available" %}
+      </div>
+    </div>
+
+    {# ── Doctor cards grid ── #}
+    {% if doctors %}
+    <div class="row g-4">
+      {% for doctor in doctors %}
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="doc-card {% if not doctor.is_active %}doc-inactive{% endif %}">
+
+          {# Admin status badge #}
+          {% if is_admin_view %}
+          <span class="doc-status-badge {% if doctor.is_active %}doc-status-active{% else %}doc-status-inactive{% endif %}">
+            {% if doctor.is_active %}● {% trans "Active" %}{% else %}○ {% trans "Inactive" %}{% endif %}
+          </span>
+          {% endif %}
+
+          {# Admin quick controls — appear on hover #}
+          {% if is_admin_view %}
+          <div class="doc-admin-controls">
+            <a href="{% url 'doctors:edit' doctor.pk %}"
+               class="doc-ctrl-btn doc-ctrl-edit"
+               title="{% trans 'Edit Doctor' %}">
+              <i class="bi bi-pencil-fill"></i>
+            </a>
+            <form method="post" action="{% url 'doctors:toggle' doctor.pk %}" style="margin:0;">
+              {% csrf_token %}
+              <button type="submit"
+                      class="doc-ctrl-btn {% if doctor.is_active %}doc-ctrl-toggle{% else %}doc-ctrl-toggle-off{% endif %}"
+                      title="{% if doctor.is_active %}{% trans 'Deactivate' %}{% else %}{% trans 'Activate' %}{% endif %}">
+                {% if doctor.is_active %}
+                  <i class="bi bi-pause-fill"></i>
+                {% else %}
+                  <i class="bi bi-play-fill"></i>
+                {% endif %}
+              </button>
+            </form>
+            <a href="{% url 'doctors:detail' doctor.pk %}"
+               class="doc-ctrl-btn"
+               style="background:#f5f3ff;color:#7c3aed;"
+               title="{% trans 'View Profile' %}">
+              <i class="bi bi-eye-fill"></i>
+            </a>
+          </div>
+          {% endif %}
+
+          {# Photo #}
+          <div class="doc-photo-wrap {% if doctor.is_active %}doc-online{% else %}doc-offline{% endif %}">
+            {% if doctor.photo %}
+              <img src="{{ doctor.photo.url }}" class="doc-photo" alt="Dr. {{ doctor.user.get_full_name }}">
+            {% else %}
+              <div class="doc-photo-initials">{{ doctor.user.first_name|first|upper }}</div>
+            {% endif %}
+          </div>
+
+          {# Info #}
+          <h6 class="doc-name">Dr. {{ doctor.user.get_full_name }}</h6>
+          <span class="doc-spec">{{ doctor.specialization|default:"—" }}</span>
+          {% if doctor.department %}
+          <p class="doc-dept">
+            <i class="bi bi-building me-1" style="color:#94a3b8;"></i>{{ doctor.department.name }}
+          </p>
+          {% endif %}
+          {% if doctor.consultation_fee %}
+          <p class="doc-fee">
+            <i class="bi bi-currency-dollar me-1"></i>${{ doctor.consultation_fee }} {% trans "consultation" %}
+          </p>
+          {% endif %}
+
+          {# Book button or inactive notice #}
+          {% if doctor.is_active %}
+            <a href="{% url 'public:appointment' %}" class="doc-book-btn">
+              <i class="bi bi-calendar-plus me-1"></i>{% trans "Book" %}
+            </a>
+          {% else %}
+            {% if is_admin_view %}
+            <div style="font-size:.7rem;color:#dc2626;background:#fef2f2;border-radius:8px;padding:6px;text-align:center;margin-top:auto;">
+              <i class="bi bi-pause-circle me-1"></i>{% trans "Inactive — not visible to public" %}
+            </div>
+            {% endif %}
+          {% endif %}
+
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% else %}
+    <div class="docs-empty">
+      <i class="bi bi-person-badge"></i>
+      <p>{% trans "No doctors found." %}</p>
+      {% if is_admin_view %}
+      <a href="{% url 'doctors:create' %}" style="display:inline-flex;align-items:center;gap:5px;background:#2563eb;color:#fff;border-radius:10px;padding:9px 20px;font-size:.82rem;font-weight:600;text-decoration:none;margin-top:.5rem;">
+        <i class="bi bi-person-plus-fill"></i> {% trans "Add First Doctor" %}
+      </a>
+      {% endif %}
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,44 @@
+﻿{% extends "base/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Stock In" %} — MedCore{% endblock %}
+{% block content %}
+<nav style="font-size:.76rem;color:#94a3b8;margin-bottom:1.2rem;display:flex;align-items:center;gap:5px;">
+  <a href="{% url 'pharmacy:batch_list' %}" style="color:#2563eb;">{% trans "Batches" %}</a>
+  <i class="bi bi-chevron-right" style="font-size:.6rem;"></i>
+  <span>{% trans "Add Batch (Stock In)" %}</span>
+</nav>
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="mc-panel">
+      <div style="padding:1.2rem 1.5rem .8rem;border-bottom:1px solid #F1F5F9;display:flex;align-items:center;gap:.7rem;">
+        <div style="width:38px;height:38px;border-radius:10px;background:#ecfdf5;display:flex;align-items:center;justify-content:center;color:#059669;font-size:1rem;">
+          <i class="bi bi-box-arrow-in-down"></i>
+        </div>
+        <div>
+          <h5 style="font-weight:700;color:#0f172a;margin:0;">{% trans "Stock In — Add Medicine Batch" %}</h5>
+          <div style="font-size:.7rem;color:#94a3b8;font-family:'Noto Sans Khmer',sans-serif;">បញ្ចូលបាច់ឱសថថ្មី</div>
+        </div>
+      </div>
+      <div style="padding:1.5rem;">
+        <form method="post" novalidate>{% csrf_token %}
+          <div class="row g-3">
+            {% for field in form %}
+            <div class="col-md-6">
+              <label style="font-size:.74rem;font-weight:600;color:#475569;display:block;margin-bottom:.3rem;">{{ field.label }}{% if field.field.required %} <span style="color:#dc2626;">*</span>{% endif %}</label>
+              {{ field }}
+              {% if field.errors %}<div style="font-size:.7rem;color:#dc2626;margin-top:.2rem;">{{ field.errors.0 }}</div>{% endif %}
+            </div>
+            {% endfor %}
+          </div>
+          <div style="display:flex;gap:.7rem;margin-top:1.5rem;padding-top:1rem;border-top:1px solid #F1F5F9;">
+            <button type="submit" style="display:inline-flex;align-items:center;gap:5px;background:#059669;color:#fff;border:none;border-radius:9px;padding:9px 20px;font-size:.8rem;font-weight:600;cursor:pointer;">
+              <i class="bi bi-box-arrow-in-down"></i>{% trans "Add Stock Batch" %}
+            </button>
+            <a href="{% url 'pharmacy:batch_list' %}" style="display:inline-flex;align-items:center;padding:9px 16px;border-radius:9px;border:1.5px solid #E8EEF6;color:#64748b;font-size:.78rem;font-weight:600;text-decoration:none;">{% trans "Cancel" %}</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

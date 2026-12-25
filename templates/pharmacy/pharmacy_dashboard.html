@@ -1,0 +1,176 @@
+{% extends "base/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Pharmacy Dashboard" %} — MedCore{% endblock %}
+
+{% block content %}
+
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+  <div>
+    <h4 class="mc-page-title mb-0">{% trans "Pharmacy Dashboard" %}</h4>
+    <p class="mc-page-date mb-0" style="font-family:'Noto Sans Khmer',sans-serif;">ទិដ្ឋភាពឱសថស្ថាន</p>
+  </div>
+  <div class="d-flex gap-2 flex-wrap">
+    <a href="{% url 'pharmacy:medicine_create' %}" class="mc-cta-btn">
+      <i class="bi bi-plus-lg"></i>{% trans "Add Medicine" %}
+    </a>
+    <a href="{% url 'pharmacy:batch_create' %}" style="display:inline-flex;align-items:center;gap:5px;background:#059669;color:#fff;border-radius:9px;padding:7px 14px;font-size:.78rem;font-weight:600;text-decoration:none;">
+      <i class="bi bi-box-arrow-in-down"></i>{% trans "Stock In" %}
+    </a>
+  </div>
+</div>
+
+{# KPIs #}
+<div class="row g-3 mb-4">
+  {% for label, num, icon, ic_class, label_km in kpi_items %}{% endfor %}
+
+  <div class="col-sm-6 col-lg-4 col-xl-2">
+    <div class="mc-stat-card">
+      <div class="mc-stat-icon mc-ic-blue mb-2"><i class="bi bi-capsule-pill"></i></div>
+      <div class="mc-stat-num">{{ total_medicines }}</div>
+      <div class="mc-stat-label" style="font-family:'Noto Sans Khmer',sans-serif;display:block;font-size:.68rem;color:#94a3b8;">ឱសថសរុប</div>
+      <div class="mc-stat-label">{% trans "Total Medicines" %}</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-4 col-xl-2">
+    <div class="mc-stat-card">
+      <div class="mc-stat-icon mc-ic-amber mb-2"><i class="bi bi-exclamation-triangle-fill"></i></div>
+      <div class="mc-stat-num">{{ low_stock_count }}</div>
+      <div class="mc-stat-label" style="font-family:'Noto Sans Khmer',sans-serif;display:block;font-size:.68rem;color:#94a3b8;">ស្តុកទាប</div>
+      <div class="mc-stat-label">{% trans "Low Stock" %}</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-4 col-xl-2">
+    <div class="mc-stat-card">
+      <div class="mc-stat-icon mc-ic-red mb-2"><i class="bi bi-dash-circle-fill"></i></div>
+      <div class="mc-stat-num">{{ out_of_stock }}</div>
+      <div class="mc-stat-label" style="font-family:'Noto Sans Khmer',sans-serif;display:block;font-size:.68rem;color:#94a3b8;">អស់ស្តុក</div>
+      <div class="mc-stat-label">{% trans "Out of Stock" %}</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-4 col-xl-2">
+    <div class="mc-stat-card">
+      <div class="mc-stat-icon mc-ic-orange mb-2"><i class="bi bi-clock-fill"></i></div>
+      <div class="mc-stat-num">{{ expiring_count }}</div>
+      <div class="mc-stat-label" style="font-family:'Noto Sans Khmer',sans-serif;display:block;font-size:.68rem;color:#94a3b8;">ជិតផុតកំណត់</div>
+      <div class="mc-stat-label">{% trans "Expiring Soon" %}</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-4 col-xl-2">
+    <div class="mc-stat-card">
+      <div class="mc-stat-icon mc-ic-red mb-2"><i class="bi bi-x-circle-fill"></i></div>
+      <div class="mc-stat-num">{{ expired_count }}</div>
+      <div class="mc-stat-label" style="font-family:'Noto Sans Khmer',sans-serif;display:block;font-size:.68rem;color:#94a3b8;">ផុតកំណត់</div>
+      <div class="mc-stat-label">{% trans "Expired" %}</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-4 col-xl-2">
+    <div class="mc-stat-card">
+      <div class="mc-stat-icon mc-ic-green mb-2"><i class="bi bi-currency-dollar"></i></div>
+      <div class="mc-stat-num">${{ total_value|floatformat:0 }}</div>
+      <div class="mc-stat-label" style="font-family:'Noto Sans Khmer',sans-serif;display:block;font-size:.68rem;color:#94a3b8;">តម្លៃស្តុក</div>
+      <div class="mc-stat-label">{% trans "Inventory Value" %}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+
+  {# Low stock alerts #}
+  <div class="col-lg-4">
+    <div class="mc-panel h-100">
+      <div class="mc-panel-head d-flex align-items-center justify-content-between">
+        <div>
+          <div style="font-size:.7rem;color:#94a3b8;font-family:'Noto Sans Khmer',sans-serif;">ឱសថស្តុកទាប</div>
+          <div class="mc-panel-title">{% trans "Low Stock Alerts" %}</div>
+        </div>
+        <a href="{% url 'pharmacy:medicine_list' %}?stock=low" class="mc-panel-link">{% trans "View All" %}</a>
+      </div>
+      {% if low_stock_list %}
+      {% for med in low_stock_list %}
+      <div style="display:flex;align-items:center;gap:.7rem;padding:.55rem 1.2rem;border-bottom:1px solid #F8FAFC;">
+        <div style="width:9px;height:9px;border-radius:50%;flex-shrink:0;
+          {% if med.total_stock == 0 %}background:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.2);
+          {% else %}background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.2);{% endif %}"></div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-weight:600;font-size:.76rem;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ med.name }}</div>
+          <div style="font-size:.66rem;color:#94a3b8;">{{ med.total_stock }} / {{ med.reorder_level }} {{ med.unit }}</div>
+        </div>
+        <a href="{% url 'pharmacy:medicine_detail' med.pk %}" style="font-size:.64rem;font-weight:600;color:#2563eb;background:#eff6ff;border-radius:6px;padding:2px 8px;text-decoration:none;">{% trans "View" %}</a>
+      </div>
+      {% endfor %}
+      {% else %}
+      <div style="padding:2rem;text-align:center;color:#94a3b8;font-size:.8rem;">
+        <i class="bi bi-check-circle-fill" style="font-size:1.5rem;color:#a7f3d0;display:block;margin-bottom:.5rem;"></i>
+        {% trans "All stock levels are OK." %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  {# Expiring soon #}
+  <div class="col-lg-4">
+    <div class="mc-panel h-100">
+      <div class="mc-panel-head d-flex align-items-center justify-content-between">
+        <div>
+          <div style="font-size:.7rem;color:#94a3b8;font-family:'Noto Sans Khmer',sans-serif;">ជិតផុតកំណត់ (30ថ្ងៃ)</div>
+          <div class="mc-panel-title">{% trans "Expiring Soon" %}</div>
+        </div>
+        <a href="{% url 'pharmacy:batch_list' %}" class="mc-panel-link">{% trans "Batches" %}</a>
+      </div>
+      {% if expiring_list %}
+      {% for batch in expiring_list %}
+      <div style="display:flex;align-items:center;gap:.7rem;padding:.55rem 1.2rem;border-bottom:1px solid #F8FAFC;">
+        <i class="bi bi-clock-fill" style="color:#d97706;font-size:.82rem;flex-shrink:0;"></i>
+        <div style="flex:1;min-width:0;">
+          <div style="font-weight:600;font-size:.76rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ batch.medicine.name }}</div>
+          <div style="font-size:.66rem;color:#94a3b8;">Batch {{ batch.batch_number }} · {{ batch.expiry_date|date:"M j, Y" }}</div>
+        </div>
+        <span style="font-size:.6rem;background:#fffbeb;color:#b45309;border-radius:6px;padding:2px 8px;border:1px solid #fde68a;white-space:nowrap;">
+          {{ batch.expiry_date|timeuntil }} left
+        </span>
+      </div>
+      {% endfor %}
+      {% else %}
+      <div style="padding:2rem;text-align:center;color:#94a3b8;font-size:.8rem;">{% trans "No medicines expiring soon." %}</div>
+      {% endif %}
+    </div>
+  </div>
+
+  {# Recent movements #}
+  <div class="col-lg-4">
+    <div class="mc-panel h-100">
+      <div class="mc-panel-head d-flex align-items-center justify-content-between">
+        <div>
+          <div style="font-size:.7rem;color:#94a3b8;font-family:'Noto Sans Khmer',sans-serif;">ចំណាត់ការស្តុកចុងក្រោយ</div>
+          <div class="mc-panel-title">{% trans "Recent Transactions" %}</div>
+        </div>
+        <a href="{% url 'pharmacy:stock_movements' %}" class="mc-panel-link">{% trans "All" %}</a>
+      </div>
+      {% if recent_movements %}
+      {% for mv in recent_movements %}
+      <div style="display:flex;align-items:center;gap:.7rem;padding:.5rem 1.2rem;border-bottom:1px solid #F8FAFC;">
+        <div style="width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;
+          {% if mv.movement_type == 'receipt' %}background:#ecfdf5;color:#059669;
+          {% elif mv.movement_type == 'dispense' %}background:#fef2f2;color:#dc2626;
+          {% else %}background:#eff6ff;color:#2563eb;{% endif %}">
+          {% if mv.movement_type == 'receipt' %}<i class="bi bi-arrow-down-circle-fill"></i>
+          {% elif mv.movement_type == 'dispense' %}<i class="bi bi-arrow-up-circle-fill"></i>
+          {% else %}<i class="bi bi-arrow-left-right"></i>{% endif %}
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-weight:600;font-size:.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ mv.medicine.name }}</div>
+          <div style="font-size:.66rem;color:#94a3b8;">{{ mv.get_movement_type_display }} · {{ mv.quantity }}</div>
+        </div>
+        <div style="font-size:.64rem;color:#94a3b8;white-space:nowrap;">{{ mv.created_at|date:"M j" }}</div>
+      </div>
+      {% endfor %}
+      {% else %}
+      <div style="padding:2rem;text-align:center;color:#94a3b8;font-size:.8rem;">{% trans "No transactions yet." %}</div>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

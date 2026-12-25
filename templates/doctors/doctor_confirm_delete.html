@@ -1,0 +1,48 @@
+{% extends "base/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Delete Doctor" %} — MedCore{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center" style="margin-top:2rem;">
+  <div class="col-md-6 col-lg-5">
+    <div class="mc-panel" style="overflow:hidden;">
+
+      {# Red top stripe #}
+      <div style="height:5px;background:linear-gradient(90deg,#dc2626,#f87171);"></div>
+
+      <div style="padding:2.5rem 2rem;text-align:center;">
+        <div style="width:72px;height:72px;border-radius:18px;background:#fef2f2;display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#dc2626;margin:0 auto 1.3rem;border:1.5px solid #fecaca;">
+          <i class="bi bi-trash3-fill"></i>
+        </div>
+
+        <h5 style="font-weight:800;color:#0f172a;margin-bottom:.4rem;">{% trans "Delete Doctor" %}?</h5>
+        <p style="color:#64748b;font-size:.84rem;margin-bottom:.3rem;">
+          {% trans "You are about to permanently delete:" %}
+        </p>
+        <div style="background:#F8FAFC;border-radius:12px;padding:1rem;margin-bottom:1.5rem;border:1.5px solid #F1F5F9;">
+          <div style="font-weight:800;font-size:1rem;color:#0f172a;">Dr. {{ object.user.get_full_name }}</div>
+          <div style="font-size:.78rem;color:#2563eb;font-weight:600;">{{ object.specialization|default:"—" }}</div>
+          <div style="font-size:.72rem;color:#94a3b8;margin-top:.3rem;">{{ object.doctor_code }} · {{ object.department.name|default:"—" }}</div>
+        </div>
+
+        <div style="background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;padding:.8rem 1rem;margin-bottom:1.5rem;text-align:left;font-size:.78rem;color:#92400e;">
+          <i class="bi bi-exclamation-triangle-fill me-2" style="color:#d97706;"></i>
+          {% trans "This will also delete all associated schedule slots. Appointment records will be preserved." %}
+        </div>
+
+        <form method="post" style="display:flex;gap:.7rem;justify-content:center;">
+          {% csrf_token %}
+          <button type="submit"
+                  style="display:inline-flex;align-items:center;gap:5px;background:#dc2626;color:#fff;border:none;border-radius:9px;padding:10px 22px;font-size:.82rem;font-weight:700;cursor:pointer;transition:background .12s;">
+            <i class="bi bi-trash3"></i> {% trans "Yes, Delete Permanently" %}
+          </button>
+          <a href="{% url 'doctors:detail' object.pk %}"
+             style="display:inline-flex;align-items:center;gap:5px;background:#F8FAFC;color:#475569;border-radius:9px;padding:10px 20px;font-size:.82rem;font-weight:600;text-decoration:none;border:1.5px solid #E8EEF6;transition:background .12s;">
+            {% trans "Cancel" %}
+          </a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

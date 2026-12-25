@@ -1,0 +1,47 @@
+{% extends "base/public_base.html" %}
+{% load i18n %}
+{% block title %}{% trans "About Us — MediCare Clinic" %}{% endblock %}
+{% block content %}
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row align-items-center g-5 mb-5">
+      <div class="col-lg-6">
+        <h1 class="fw-bold mb-3">{% trans "About MediCare Clinic" %}</h1>
+        <p class="text-muted mb-3">{% trans "MediCare Clinic has been serving the community with dedicated and compassionate healthcare since our founding. We are committed to delivering the highest standard of medical care using modern facilities and experienced professionals." %}</p>
+        <p class="text-muted">{% trans "Our mission is to improve the health and wellbeing of every patient who walks through our doors, ensuring accessible, affordable and quality healthcare for all." %}</p>
+      </div>
+      <div class="col-lg-6 text-center">
+        <div class="p-5 bg-primary text-white rounded-4">
+          <i class="bi bi-hospital display-3 mb-3"></i>
+          <h4 class="fw-bold">{% trans "MediCare Clinic" %}</h4>
+          <p class="opacity-75 mb-0">{% trans "Quality Care, Compassionate Service" %}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-4 h-100 text-center">
+          <i class="bi bi-bullseye text-primary fs-1 mb-3"></i>
+          <h5 class="fw-bold">{% trans "Our Mission" %}</h5>
+          <p class="text-muted small">{% trans "To provide accessible, high-quality healthcare services that improve the lives of our patients and strengthen the health of our community." %}</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-4 h-100 text-center">
+          <i class="bi bi-eye text-primary fs-1 mb-3"></i>
+          <h5 class="fw-bold">{% trans "Our Vision" %}</h5>
+          <p class="text-muted small">{% trans "To be the leading healthcare provider in the region, recognized for clinical excellence, patient-centered care and innovation." %}</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-4 h-100 text-center">
+          <i class="bi bi-award text-primary fs-1 mb-3"></i>
+          <h5 class="fw-bold">{% trans "Our Values" %}</h5>
+          <p class="text-muted small">{% trans "Integrity, compassion, excellence and respect guide every interaction — from patient care to community engagement." %}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

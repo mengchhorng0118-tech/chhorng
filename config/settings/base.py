@@ -20,6 +20,7 @@ INSTALLED_APPS = [
     'django_filters',
     'widget_tweaks',
     # Local apps
+    'apps.public',
     'apps.accounts',
     'apps.dashboard',
     'apps.patients',
@@ -83,10 +84,15 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en'
 LANGUAGES = [
-    ('en', 'English'),
-    ('km', '\u1797\u17b6\u179f\u17b6\u1781\u17d2\u1798\u17c2\u179a'),
+    ('en',  'English'),
+    ('km',  'ភាសាខ្មែរ'),
+    ('zh',  '中文'),
+    ('fr',  'Français'),
 ]
 LOCALE_PATHS = [BASE_DIR / 'locale']
+# Keep the language cookie for 1 year so the choice persists across sessions
+LANGUAGE_COOKIE_AGE = 365 * 24 * 60 * 60
+LANGUAGE_COOKIE_SAMESITE = 'Lax'
 TIME_ZONE = 'Asia/Phnom_Penh'
 USE_I18N = True
 USE_L10N = True

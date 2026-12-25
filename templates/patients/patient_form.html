@@ -1,0 +1,35 @@
+{% extends "base/base.html" %}
+{% load i18n %}
+{% block title %}{% if object %}{% trans "Edit Patient" %}{% else %}{% trans "Add Patient" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0">{% if object %}{% trans "Edit Patient" %}{% else %}{% trans "Register Patient" %}{% endif %}</h4>
+  <a href="{% url 'patients:list' %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i>{% trans "Back" %}</a>
+</div>
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-4">
+    <form method="post" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+      <div class="row g-3">
+        <div class="col-md-6"><label class="form-label small fw-semibold">{% trans "First Name" %} *</label>{{ form.first_name }}{% if form.first_name.errors %}<div class="text-danger small">{{ form.first_name.errors.0 }}</div>{% endif %}</div>
+        <div class="col-md-6"><label class="form-label small fw-semibold">{% trans "Last Name" %} *</label>{{ form.last_name }}{% if form.last_name.errors %}<div class="text-danger small">{{ form.last_name.errors.0 }}</div>{% endif %}</div>
+        <div class="col-md-4"><label class="form-label small fw-semibold">{% trans "Date of Birth" %} *</label>{{ form.date_of_birth }}</div>
+        <div class="col-md-4"><label class="form-label small fw-semibold">{% trans "Gender" %} *</label>{{ form.gender }}</div>
+        <div class="col-md-4"><label class="form-label small fw-semibold">{% trans "Blood Type" %}</label>{{ form.blood_type }}</div>
+        <div class="col-md-6"><label class="form-label small fw-semibold">{% trans "Phone" %} *</label>{{ form.phone }}</div>
+        <div class="col-md-6"><label class="form-label small fw-semibold">{% trans "Email" %}</label>{{ form.email }}</div>
+        <div class="col-12"><label class="form-label small fw-semibold">{% trans "Address" %}</label>{{ form.address }}</div>
+        <div class="col-md-6"><label class="form-label small fw-semibold">{% trans "Emergency Contact Name" %}</label>{{ form.emergency_contact_name }}</div>
+        <div class="col-md-6"><label class="form-label small fw-semibold">{% trans "Emergency Contact Phone" %}</label>{{ form.emergency_contact_phone }}</div>
+        <div class="col-12"><label class="form-label small fw-semibold">{% trans "Known Allergies" %}</label>{{ form.allergies }}</div>
+        <div class="col-12"><label class="form-label small fw-semibold">{% trans "Notes" %}</label>{{ form.notes }}</div>
+        <div class="col-md-4"><label class="form-label small fw-semibold">{% trans "Photo" %}</label>{{ form.photo }}</div>
+      </div>
+      <div class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-primary px-4"><i class="bi bi-save me-1"></i>{% trans "Save" %}</button>
+        <a href="{% url 'patients:list' %}" class="btn btn-outline-secondary px-4">{% trans "Cancel" %}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,253 @@
+# French translation for MediCare Clinic Management System
+# Copyright (C) 2025 MediCare Clinic
+msgid ""
+msgstr ""
+"Project-Id-Version: MediCare Clinic 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-01-01 00:00+0000\n"
+"PO-Revision-Date: 2025-01-01 00:00+0000\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+msgid "Patients"
+msgstr "Patients"
+
+msgid "Appointments"
+msgstr "Rendez-vous"
+
+msgid "Doctors"
+msgstr "Médecins"
+
+msgid "Departments"
+msgstr "Départements"
+
+msgid "Encounters"
+msgstr "Consultations"
+
+msgid "Medical Records"
+msgstr "Dossiers médicaux"
+
+msgid "Prescriptions"
+msgstr "Ordonnances"
+
+msgid "Pharmacy"
+msgstr "Pharmacie"
+
+msgid "Laboratory"
+msgstr "Laboratoire"
+
+msgid "Billing"
+msgstr "Facturation"
+
+msgid "Payments"
+msgstr "Paiements"
+
+msgid "Reports"
+msgstr "Rapports"
+
+msgid "Notifications"
+msgstr "Notifications"
+
+msgid "Audit Logs"
+msgstr "Journaux d'audit"
+
+msgid "Users"
+msgstr "Utilisateurs"
+
+msgid "Settings"
+msgstr "Paramètres"
+
+msgid "Sign In"
+msgstr "Se connecter"
+
+msgid "Logout"
+msgstr "Se déconnecter"
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Search"
+msgstr "Rechercher"
+
+msgid "Add Patient"
+msgstr "Ajouter un patient"
+
+msgid "Book Appointment"
+msgstr "Prendre rendez-vous"
+
+msgid "Total Patients"
+msgstr "Total des patients"
+
+msgid "Today's Appointments"
+msgstr "Rendez-vous du jour"
+
+msgid "Available Doctors"
+msgstr "Médecins disponibles"
+
+msgid "Today's Revenue"
+msgstr "Recettes du jour"
+
+msgid "Pending Lab Orders"
+msgstr "Analyses en attente"
+
+msgid "Low Stock Medicines"
+msgstr "Médicaments en rupture"
+
+msgid "MediCare Clinic"
+msgstr "Clinique MediCare"
+
+msgid "Your Health, Our Priority"
+msgstr "Votre santé, notre priorité"
+
+msgid "English"
+msgstr "Anglais"
+
+msgid "ភាសាខ្មែរ"
+msgstr "Khmer"
+
+msgid "中文"
+msgstr "Chinois"
+
+msgid "Français"
+msgstr "Français"
+
+msgid "Back"
+msgstr "Retour"
+
+msgid "Edit"
+msgstr "Modifier"
+
+msgid "Delete"
+msgstr "Supprimer"
+
+msgid "View"
+msgstr "Voir"
+
+msgid "Create"
+msgstr "Créer"
+
+msgid "Update"
+msgstr "Mettre à jour"
+
+msgid "Patient"
+msgstr "Patient"
+
+msgid "Doctor"
+msgstr "Médecin"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Status"
+msgstr "Statut"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Phone"
+msgstr "Téléphone"
+
+msgid "Email"
+msgstr "E-mail"
+
+msgid "Address"
+msgstr "Adresse"
+
+msgid "Gender"
+msgstr "Sexe"
+
+msgid "Male"
+msgstr "Homme"
+
+msgid "Female"
+msgstr "Femme"
+
+msgid "Other"
+msgstr "Autre"
+
+msgid "Blood Type"
+msgstr "Groupe sanguin"
+
+msgid "Age"
+msgstr "Âge"
+
+msgid "Invoice"
+msgstr "Facture"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Paid"
+msgstr "Payé"
+
+msgid "Balance Due"
+msgstr "Solde dû"
+
+msgid "Payment"
+msgstr "Paiement"
+
+msgid "Cash"
+msgstr "Espèces"
+
+msgid "Card"
+msgstr "Carte bancaire"
+
+msgid "Staff Login"
+msgstr "Connexion personnel"
+
+msgid "Home"
+msgstr "Accueil"
+
+msgid "About Us"
+msgstr "À propos"
+
+msgid "Services"
+msgstr "Services"
+
+msgid "Contact"
+msgstr "Contact"
+
+msgid "Privacy Policy"
+msgstr "Politique de confidentialité"
+
+msgid "Quick Links"
+msgstr "Liens rapides"
+
+msgid "Contact Info"
+msgstr "Coordonnées"
+
+msgid "Opening Hours"
+msgstr "Horaires d'ouverture"
+
+msgid "Phnom Penh, Cambodia"
+msgstr "Phnom Penh, Cambodge"
+
+msgid "Mon – Fri: 8:00 AM – 6:00 PM"
+msgstr "Lun – Ven : 8h00 – 18h00"
+
+msgid "Saturday: 8:00 AM – 12:00 PM"
+msgstr "Samedi : 8h00 – 12h00"
+
+msgid "Sunday: Closed"
+msgstr "Dimanche : Fermé"
+
+msgid "All rights reserved."
+msgstr "Tous droits réservés."
+
+msgid "Providing quality healthcare services to our community."
+msgstr "Des soins de santé de qualité pour notre communauté."
+
+msgid "MediCare Clinic Management"
+msgstr "Gestion Clinique MediCare"

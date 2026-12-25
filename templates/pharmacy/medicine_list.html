@@ -1,0 +1,133 @@
+﻿{% extends "base/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Medicines" %} — MedCore{% endblock %}
+
+{% block content %}
+
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+  <div>
+    <h4 class="mc-page-title mb-0">{% trans "Medicine Inventory" %}</h4>
+    <p class="mc-page-date mb-0" style="font-family:'Noto Sans Khmer',sans-serif;">បញ្ជីឱសថ</p>
+  </div>
+  <div class="d-flex gap-2">
+    {% if request.user.is_admin or request.user.is_pharmacist %}
+    <a href="{% url 'pharmacy:batch_create' %}" style="display:inline-flex;align-items:center;gap:5px;background:#059669;color:#fff;border-radius:9px;padding:7px 14px;font-size:.78rem;font-weight:600;text-decoration:none;">
+      <i class="bi bi-box-arrow-in-down"></i>{% trans "Stock In" %}
+    </a>
+    <a href="{% url 'pharmacy:medicine_create' %}" class="mc-cta-btn">
+      <i class="bi bi-plus-lg"></i>{% trans "Add Medicine" %}
+    </a>
+    {% endif %}
+  </div>
+</div>
+
+{# Filter bar #}
+<div class="mc-panel mb-3">
+  <form method="get" style="padding:.8rem 1.2rem;">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-4">
+        <div style="position:relative;">
+          <i class="bi bi-search" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:.85rem;"></i>
+          <input type="text" name="q" value="{{ q }}"
+                 placeholder="{% trans 'Search medicines...' %}"
+                 style="width:100%;padding:7px 10px 7px 32px;border:1.5px solid #E8EEF6;border-radius:9px;font-size:.82rem;outline:none;">
+        </div>
+      </div>
+      <div class="col-md-2">
+        <select name="category" style="width:100%;padding:7px 10px;border:1.5px solid #E8EEF6;border-radius:9px;font-size:.82rem;">
+          <option value="">{% trans "All Categories" %}</option>
+          {% for val, label in categories %}
+            <option value="{{ val }}" {% if sel_cat == val %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <select name="stock" style="width:100%;padding:7px 10px;border:1.5px solid #E8EEF6;border-radius:9px;font-size:.82rem;">
+          <option value="">{% trans "All Stock" %}</option>
+          <option value="low" {% if sel_stock == "low" %}selected{% endif %}>{% trans "Low Stock" %}</option>
+          <option value="out" {% if sel_stock == "out" %}selected{% endif %}>{% trans "Out of Stock" %}</option>
+        </select>
+      </div>
+      <div class="col-md-4 d-flex gap-2">
+        <button type="submit" class="btn btn-primary btn-sm px-4">{% trans "Filter" %}</button>
+        <a href="{% url 'pharmacy:medicine_list' %}" class="btn btn-outline-secondary btn-sm px-3">{% trans "Clear" %}</a>
+      </div>
+    </div>
+  </form>
+</div>
+
+{# Table #}
+<div class="mc-panel">
+  <div class="table-responsive">
+    <table class="mc-table">
+      <thead>
+        <tr>
+          <th>{% trans "Code" %}</th>
+          <th>{% trans "Medicine Name" %}</th>
+          <th>{% trans "Category" %}</th>
+          <th>{% trans "Stock" %}</th>
+          <th>{% trans "Reorder Level" %}</th>
+          <th>{% trans "Status" %}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for med in medicines %}
+        <tr>
+          <td><span style="font-family:monospace;font-size:.72rem;font-weight:700;color:#2563eb;background:#eff6ff;border-radius:6px;padding:2px 8px;">{{ med.medicine_code }}</span></td>
+          <td>
+            <div style="font-weight:600;font-size:.8rem;color:#0f172a;">{{ med.name }}</div>
+            <div style="font-size:.68rem;color:#94a3b8;">{{ med.generic_name|default:"—" }} · {{ med.unit }}</div>
+          </td>
+          <td style="font-size:.78rem;">{{ med.get_category_display }}</td>
+          <td>
+            <span style="font-size:.8rem;font-weight:700;
+              {% if med.total_stock == 0 %}color:#dc2626;
+              {% elif med.is_low_stock %}color:#d97706;
+              {% else %}color:#059669;{% endif %}">
+              {{ med.total_stock }}
+            </span>
+          </td>
+          <td style="font-size:.78rem;color:#64748b;">{{ med.reorder_level }}</td>
+          <td>
+            {% if med.total_stock == 0 %}
+              <span class="mc-badge" style="background:#fef2f2;color:#dc2626;">{% trans "Out of Stock" %}</span>
+            {% elif med.is_low_stock %}
+              <span class="mc-badge" style="background:#fffbeb;color:#d97706;">{% trans "Low Stock" %}</span>
+            {% else %}
+              <span class="mc-badge" style="background:#ecfdf5;color:#059669;">{% trans "In Stock" %}</span>
+            {% endif %}
+          </td>
+          <td>
+            <div class="d-flex gap-1">
+              <a href="{% url 'pharmacy:medicine_detail' med.pk %}" style="font-size:.68rem;font-weight:600;color:#2563eb;background:#eff6ff;border-radius:7px;padding:4px 10px;text-decoration:none;">
+                <i class="bi bi-eye"></i>
+              </a>
+              {% if request.user.is_admin or request.user.is_pharmacist %}
+              <a href="{% url 'pharmacy:medicine_edit' med.pk %}" style="font-size:.68rem;font-weight:600;color:#059669;background:#ecfdf5;border-radius:7px;padding:4px 10px;text-decoration:none;">
+                <i class="bi bi-pencil"></i>
+              </a>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="7">
+            <div class="mc-empty">
+              <i class="bi bi-capsule" style="color:#dbeafe;"></i>
+              <p>{% trans "No medicines found." %}</p>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if page_obj.has_other_pages %}
+  <div style="padding:.75rem 1.2rem;border-top:1px solid #F1F5F9;">{% include "base/pagination.html" %}</div>
+  {% endif %}
+</div>
+
+{% endblock %}

@@ -2,16 +2,22 @@ from .base import *
 
 DEBUG = True
 
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '*']
+INTERNAL_IPS = ['127.0.0.1']
+
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.environ.get('DB_NAME', 'medicare_db'),
-        'USER': os.environ.get('DB_USER', 'medicare_user'),
-        'PASSWORD': os.environ.get('DB_PASSWORD', ''),
-        'HOST': os.environ.get('DB_HOST', 'localhost'),
-        'PORT': os.environ.get('DB_PORT', '5432'),
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'medicare_clinic',
+        'USER': 'root',
+        'PASSWORD': '',
+        'HOST': '127.0.0.1',
+        'PORT': '3306',
+        'OPTIONS': {
+            'charset': 'utf8mb4',
+            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
+        },
     }
 }
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', '*']
-INTERNAL_IPS = ['127.0.0.1']
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'

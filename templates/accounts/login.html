@@ -1,0 +1,252 @@
+{% load i18n widget_tweaks %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% trans "Login" %} – {% trans "MediCare Clinic" %}</title>
+
+  <!-- Bootstrap 5 -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+  <!-- Bootstrap Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+  <!-- Google Fonts: Inter + Noto Sans Khmer -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --brand-primary: #0d6efd;
+      --brand-gradient: linear-gradient(135deg, #0d6efd 0%, #0ea5e9 100%);
+      --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 50%, #e8f5e9 100%);
+      --card-radius: 1rem;
+      --input-radius: 0.6rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Khmer', sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    /* ---- card ---- */
+    .login-card {
+      background: #ffffff;
+      border-radius: var(--card-radius);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+      width: 100%;
+      max-width: 440px;
+      padding: 2.5rem 2.5rem 2rem;
+    }
+
+    /* ---- logo ---- */
+    .clinic-logo {
+      width: 72px; height: 72px;
+      background: var(--brand-gradient);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1rem;
+    }
+    .clinic-logo i { font-size: 2rem; color: #fff; }
+
+    .clinic-title {
+      font-size: 1.5rem; font-weight: 700; color: #0f172a;
+      text-align: center; margin-bottom: 0.25rem;
+    }
+    .clinic-subtitle {
+      font-size: 0.875rem; color: #64748b;
+      text-align: center; margin-bottom: 1.75rem;
+    }
+
+    /* ---- form controls ---- */
+    .form-label { font-weight: 500; color: #334155; margin-bottom: 0.4rem; }
+
+    .form-control {
+      border-radius: var(--input-radius);
+      border: 1.5px solid #cbd5e1;
+      padding: 0.6rem 0.9rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-control:focus {
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+    }
+
+    .input-group-text {
+      border-radius: var(--input-radius) 0 0 var(--input-radius);
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      border-right: 0;
+      color: #64748b;
+    }
+    .input-group .form-control { border-radius: 0 var(--input-radius) var(--input-radius) 0; }
+    .input-group .btn-toggle    { border-radius: 0 var(--input-radius) var(--input-radius) 0; }
+
+    /* ---- submit button ---- */
+    .btn-login {
+      border-radius: var(--input-radius);
+      padding: 0.65rem;
+      font-weight: 600; font-size: 1rem;
+      background: var(--brand-gradient);
+      border: none; color: #fff;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .btn-login:hover  { opacity: 0.9; transform: translateY(-1px); color: #fff; }
+    .btn-login:active { transform: translateY(0); }
+
+    /* ---- misc ---- */
+    .forgot-link { font-size: 0.85rem; color: var(--brand-primary); text-decoration: none; }
+    .forgot-link:hover { text-decoration: underline; }
+
+    .alert-login { border-radius: var(--input-radius); font-size: 0.875rem; }
+
+    /* ---- language switcher ---- */
+    .lang-switcher { display: flex; justify-content: center; gap: 0.5rem; margin-top: 1.5rem; }
+    .lang-btn {
+      border: 1.5px solid #cbd5e1; background: #fff;
+      border-radius: 0.4rem; padding: 0.25rem 0.75rem;
+      font-size: 0.8rem; color: #475569; cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .lang-btn:hover, .lang-btn.active {
+      background: var(--brand-primary); border-color: var(--brand-primary); color: #fff;
+    }
+
+    /* Khmer font override */
+    :lang(km), .km-text { font-family: 'Noto Sans Khmer', sans-serif; }
+  </style>
+</head>
+<body>
+
+<div class="login-card">
+
+  <!-- Clinic logo + title -->
+  <div class="clinic-logo"><i class="bi bi-hospital"></i></div>
+  <h1 class="clinic-title">{% trans "MediCare Clinic" %}</h1>
+  <p class="clinic-subtitle">{% trans "Clinic Management System" %}</p>
+
+  <!-- Non-field errors -->
+  {% if form.non_field_errors %}
+    <div class="alert alert-danger alert-login" role="alert">
+      {% for error in form.non_field_errors %}
+        <div><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- Flash messages (e.g. "logged out") -->
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags|default:'info' }} alert-login" role="alert">
+      {{ message }}
+    </div>
+  {% endfor %}
+
+  <form method="post" novalidate autocomplete="on">
+    {% csrf_token %}
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label for="{{ form.email.id_for_label }}" class="form-label">
+        {% trans "Email Address" %}
+      </label>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+        {{ form.email|add_class:"form-control" }}
+      </div>
+      {% if form.email.errors %}
+        <div class="text-danger mt-1" style="font-size:.8rem;">
+          {% for e in form.email.errors %}{{ e }}{% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Password -->
+    <div class="mb-3">
+      <div class="d-flex justify-content-between align-items-center">
+        <label for="id_password" class="form-label mb-0">{% trans "Password" %}</label>
+        <a href="{% url 'accounts:password_reset' %}" class="forgot-link">
+          {% trans "Forgot password?" %}
+        </a>
+      </div>
+      <div class="input-group mt-1">
+        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+        {{ form.password|add_class:"form-control"|attr:"id:id_password" }}
+        <button
+          type="button"
+          class="btn btn-outline-secondary btn-toggle"
+          onclick="togglePwd()"
+          aria-label="{% trans 'Toggle password visibility' %}"
+          style="border-left:0;"
+        ><i class="bi bi-eye" id="pwdToggleIcon"></i></button>
+      </div>
+      {% if form.password.errors %}
+        <div class="text-danger mt-1" style="font-size:.8rem;">
+          {% for e in form.password.errors %}{{ e }}{% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Submit -->
+    <div class="d-grid mt-4">
+      <button type="submit" class="btn btn-login">
+        <i class="bi bi-box-arrow-in-right me-2"></i>{% trans "Sign In" %}
+      </button>
+    </div>
+  </form>
+
+  <!-- Language switcher -->
+  <div class="lang-switcher">
+    <form action="{% url 'set_language' %}" method="post">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.path }}" />
+      <button
+        type="submit" name="language" value="en"
+        class="lang-btn{% if LANGUAGE_CODE == 'en' %} active{% endif %}"
+      >English</button>
+      <button
+        type="submit" name="language" value="km"
+        class="lang-btn km-text{% if LANGUAGE_CODE == 'km' %} active{% endif %}"
+      >ខ្មែរ</button>
+    </form>
+  </div>
+
+</div><!-- /.login-card -->
+
+<script
+  src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-YvpcrYf0tY3lHB60NNkmXc4s9bIOgUxi8T/jzmU7G/C4+jEz6BEMiMBPKxkr7KnG"
+  crossorigin="anonymous"
+></script>
+<script>
+  function togglePwd() {
+    const f = document.getElementById('id_password');
+    const i = document.getElementById('pwdToggleIcon');
+    if (f.type === 'password') {
+      f.type = 'text';
+      i.classList.replace('bi-eye', 'bi-eye-slash');
+    } else {
+      f.type = 'password';
+      i.classList.replace('bi-eye-slash', 'bi-eye');
+    }
+  }
+</script>
+</body>
+</html>

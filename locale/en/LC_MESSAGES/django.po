@@ -1,0 +1,21 @@
+# English translation for MediCare Clinic Management System
+msgid ""
+msgstr ""
+"Project-Id-Version: MediCare Clinic 1.0\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "MediCare Clinic"
+msgstr "MediCare Clinic"
+
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "Patients"
+msgstr "Patients"
+
+msgid "ភាសាខ្មែរ"
+msgstr "Khmer"

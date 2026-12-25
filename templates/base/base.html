@@ -1,0 +1,66 @@
+{% load i18n static %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}MedCore Clinic{% endblock %}</title>
+
+  {# ── Local vendor assets — zero CDN tracking ── #}
+  <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/bootstrap-icons/font/bootstrap-icons.min.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/flag-icons/css/flag-icons.min.css' %}" rel="stylesheet">
+
+  {# ── Google Fonts (graceful fallback if blocked) ── #}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+
+  {# ── Main stylesheet ── #}
+  <link href="{% static 'css/main.css' %}" rel="stylesheet">
+  {% block extra_css %}{% endblock %}
+</head>
+<body data-notif-url="{% url 'notifications:unread_count' %}">
+
+<div id="mc-wrapper">
+
+  {# ── Sidebar ── #}
+  {% include "base/sidebar.html" %}
+
+  {# ── Content area ── #}
+  <div id="mc-content">
+
+    {# ── Topbar ── #}
+    {% include "base/topbar.html" %}
+
+    {# ── Page content ── #}
+    <main id="mc-main">
+
+      {% block breadcrumb %}{% endblock %}
+
+      {# Flash messages #}
+      {% if messages %}
+        <div class="mb-3">
+          {% for message in messages %}
+            <div class="alert mc-alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% block content %}{% endblock %}
+
+    </main>
+  </div>
+
+</div>{# /mc-wrapper #}
+
+{# ── Local JS ── #}
+<script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'vendor/chartjs/chart.umd.min.js' %}"></script>
+<script src="{% static 'js/main.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

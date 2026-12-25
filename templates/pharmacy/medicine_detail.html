@@ -1,0 +1,168 @@
+﻿{% extends "base/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ medicine.name }} — MedCore{% endblock %}
+
+{% block content %}
+
+<nav style="font-size:.76rem;color:#94a3b8;margin-bottom:1.2rem;display:flex;align-items:center;gap:5px;">
+  <a href="{% url 'pharmacy:medicine_list' %}" style="color:#2563eb;">{% trans "Medicines" %}</a>
+  <i class="bi bi-chevron-right" style="font-size:.6rem;"></i>
+  <span>{{ medicine.name }}</span>
+</nav>
+
+<div class="row g-3">
+
+  {# Left: Info card #}
+  <div class="col-lg-4">
+    <div class="mc-panel mb-3">
+      <div style="padding:1.5rem;text-align:center;">
+        <div style="width:70px;height:70px;border-radius:16px;background:linear-gradient(135deg,#2563eb,#0ea5e9);display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff;margin:0 auto 1rem;">
+          <i class="bi bi-capsule-pill"></i>
+        </div>
+        <h5 style="font-weight:800;color:#0f172a;margin-bottom:.2rem;">{{ medicine.name }}</h5>
+        <div style="font-size:.74rem;color:#2563eb;font-weight:600;margin-bottom:.3rem;">{{ medicine.get_category_display }}</div>
+        <div style="font-size:.7rem;font-family:monospace;font-weight:700;background:#eff6ff;color:#2563eb;border-radius:7px;padding:3px 10px;display:inline-block;margin-bottom:.8rem;">{{ medicine.medicine_code }}</div>
+        <br>
+        {% if medicine.total_stock == 0 %}
+          <span style="font-size:.68rem;font-weight:700;background:#fef2f2;color:#dc2626;border:1px solid #fecaca;border-radius:20px;padding:3px 12px;">{% trans "Out of Stock" %}</span>
+        {% elif medicine.is_low_stock %}
+          <span style="font-size:.68rem;font-weight:700;background:#fffbeb;color:#d97706;border:1px solid #fde68a;border-radius:20px;padding:3px 12px;">{% trans "Low Stock" %}</span>
+        {% else %}
+          <span style="font-size:.68rem;font-weight:700;background:#ecfdf5;color:#059669;border:1px solid #a7f3d0;border-radius:20px;padding:3px 12px;">{% trans "In Stock" %}</span>
+        {% endif %}
+      </div>
+
+      <div style="border-top:1px solid #F1F5F9;padding:1rem 1.4rem;">
+        {% for lbl, val in medicine_info %}{% endfor %}
+        <div style="display:flex;flex-direction:column;gap:.6rem;">
+          <div><div style="font-size:.62rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;">{% trans "Generic Name" %}</div><div style="font-size:.8rem;font-weight:600;color:#0f172a;">{{ medicine.generic_name|default:"—" }}</div></div>
+          <div><div style="font-size:.62rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;">{% trans "Unit" %}</div><div style="font-size:.8rem;font-weight:600;color:#0f172a;">{{ medicine.unit }}</div></div>
+          <div><div style="font-size:.62rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;">{% trans "Current Stock" %}</div><div style="font-size:1.2rem;font-weight:800;color:#0f172a;">{{ medicine.total_stock }}</div></div>
+          <div><div style="font-size:.62rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;">{% trans "Reorder Level" %}</div><div style="font-size:.8rem;font-weight:600;color:#d97706;">{{ medicine.reorder_level }}</div></div>
+        </div>
+      </div>
+
+      {% if request.user.is_admin or request.user.is_pharmacist %}
+      <div style="border-top:1px solid #F1F5F9;padding:.75rem 1.2rem;display:flex;gap:.5rem;">
+        <a href="{% url 'pharmacy:medicine_edit' medicine.pk %}" style="flex:1;text-align:center;font-size:.75rem;font-weight:600;color:#059669;background:#ecfdf5;border-radius:9px;padding:7px;text-decoration:none;">
+          <i class="bi bi-pencil me-1"></i>{% trans "Edit" %}
+        </a>
+        <a href="{% url 'pharmacy:batch_create' %}?medicine={{ medicine.pk }}" style="flex:1;text-align:center;font-size:.75rem;font-weight:600;color:#2563eb;background:#eff6ff;border-radius:9px;padding:7px;text-decoration:none;">
+          <i class="bi bi-box-arrow-in-down me-1"></i>{% trans "Stock In" %}
+        </a>
+      </div>
+      {% endif %}
+    </div>
+
+    {% if medicine.description %}
+    <div class="mc-panel">
+      <div style="padding:1rem 1.4rem;">
+        <div style="font-size:.7rem;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.5rem;">{% trans "Description" %}</div>
+        <p style="font-size:.8rem;color:#475569;line-height:1.6;margin:0;">{{ medicine.description }}</p>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  {# Right: Batches + Movements #}
+  <div class="col-lg-8 d-flex flex-column gap-3">
+
+    {# Batches #}
+    <div class="mc-panel">
+      <div class="mc-panel-head d-flex align-items-center justify-content-between">
+        <div>
+          <div style="font-size:.7rem;color:#94a3b8;font-family:'Noto Sans Khmer',sans-serif;">បញ្ជីបាច់</div>
+          <div class="mc-panel-title">{% trans "Batches" %}</div>
+        </div>
+        <a href="{% url 'pharmacy:batch_create' %}" class="mc-panel-link"><i class="bi bi-plus me-1"></i>{% trans "Add Batch" %}</a>
+      </div>
+      {% if batches %}
+      <div class="table-responsive">
+        <table class="mc-table">
+          <thead>
+            <tr>
+              <th>{% trans "Batch #" %}</th>
+              <th>{% trans "Supplier" %}</th>
+              <th>{% trans "Qty" %}</th>
+              <th>{% trans "Buy Price" %}</th>
+              <th>{% trans "Sell Price" %}</th>
+              <th>{% trans "Expiry" %}</th>
+              <th>{% trans "Status" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for b in batches %}
+            <tr>
+              <td style="font-family:monospace;font-size:.75rem;font-weight:700;">{{ b.batch_number }}</td>
+              <td style="font-size:.78rem;">{{ b.supplier.name|default:"—" }}</td>
+              <td style="font-weight:700;font-size:.8rem;">{{ b.quantity }}</td>
+              <td style="font-size:.78rem;">${{ b.purchase_price }}</td>
+              <td style="font-size:.78rem;">${{ b.selling_price }}</td>
+              <td style="font-size:.78rem;">{{ b.expiry_date|date:"M j, Y" }}</td>
+              <td>
+                {% if b.is_expired %}
+                  <span class="mc-badge" style="background:#fef2f2;color:#dc2626;">{% trans "Expired" %}</span>
+                {% else %}
+                  <span class="mc-badge" style="background:#ecfdf5;color:#059669;">{% trans "Valid" %}</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="mc-empty"><i class="bi bi-box-seam" style="color:#dbeafe;"></i><p>{% trans "No batches yet." %}</p></div>
+      {% endif %}
+    </div>
+
+    {# Stock movements #}
+    <div class="mc-panel">
+      <div class="mc-panel-head d-flex align-items-center justify-content-between">
+        <div>
+          <div style="font-size:.7rem;color:#94a3b8;font-family:'Noto Sans Khmer',sans-serif;">ប្រវត្តិស្តុក</div>
+          <div class="mc-panel-title">{% trans "Stock Movement History" %}</div>
+        </div>
+        <a href="{% url 'pharmacy:stock_movements' %}" class="mc-panel-link">{% trans "All" %}</a>
+      </div>
+      {% if movements %}
+      <div class="table-responsive">
+        <table class="mc-table">
+          <thead>
+            <tr>
+              <th>{% trans "Type" %}</th>
+              <th>{% trans "Quantity" %}</th>
+              <th>{% trans "Reference" %}</th>
+              <th>{% trans "By" %}</th>
+              <th>{% trans "Date" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for mv in movements %}
+            <tr>
+              <td>
+                <span class="mc-badge {% if mv.movement_type == 'receipt' %}mc-badge-completed{% elif mv.movement_type == 'dispense' %}mc-badge-cancelled{% else %}mc-badge-draft{% endif %}">
+                  {{ mv.get_movement_type_display }}
+                </span>
+              </td>
+              <td style="font-weight:700;font-size:.8rem;{% if mv.quantity < 0 %}color:#dc2626;{% else %}color:#059669;{% endif %}">
+                {% if mv.quantity > 0 %}+{% endif %}{{ mv.quantity }}
+              </td>
+              <td style="font-size:.76rem;color:#64748b;">{{ mv.reference|default:"—" }}</td>
+              <td style="font-size:.76rem;">{{ mv.performed_by.get_full_name|default:"System" }}</td>
+              <td style="font-size:.76rem;color:#94a3b8;">{{ mv.created_at|date:"M j, Y" }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="mc-empty"><i class="bi bi-arrow-left-right" style="color:#dbeafe;"></i><p>{% trans "No movements yet." %}</p></div>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

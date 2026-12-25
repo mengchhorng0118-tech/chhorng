@@ -1,0 +1,106 @@
+{% load i18n static %}
+{% get_current_language as CURRENT_LANG %}
+
+<div id="mc-topbar">
+
+  {# ── Sidebar toggle ── #}
+  <button class="mc-topbar-toggle" id="mcSidebarToggle" aria-label="Toggle sidebar">
+    <i class="bi bi-list"></i>
+  </button>
+
+  {# ── Breadcrumb ── #}
+  <nav class="mc-breadcrumb d-none d-md-flex">
+    <a href="{% url 'dashboard:index' %}">{% trans "Home" %}</a>
+    <span class="mc-breadcrumb-sep"><i class="bi bi-chevron-right"></i></span>
+    <span class="mc-breadcrumb-current">{% block topbar_title %}{% trans "Dashboard" %}{% endblock %}</span>
+  </nav>
+
+  {# ── Right cluster ── #}
+  <div class="mc-topbar-right">
+
+    {# Register Patient CTA #}
+    <a href="{% url 'patients:create' %}" class="mc-cta-btn d-none d-sm-flex">
+      <i class="bi bi-plus-lg"></i>
+      <span>{% trans "+ Register Patient" %}</span>
+    </a>
+
+    {# Notification bell #}
+    <a href="{% url 'notifications:list' %}" class="mc-icon-btn" title="{% trans 'Notifications' %}">
+      <i class="bi bi-bell"></i>
+      <span class="mc-notif-dot" id="mc-notif-dot" style="display:none;"></span>
+    </a>
+
+    {# Language pills #}
+    <div class="mc-lang-wrap d-none d-md-flex">
+      <form action="{% url 'set_language' %}" method="post" style="margin:0;">
+        {% csrf_token %}
+        <input name="next" type="hidden" value="{{ request.get_full_path }}">
+        <input type="hidden" name="language" value="km">
+        <button type="submit" class="mc-lang-pill {% if CURRENT_LANG == 'km' %}mc-lang-active{% endif %}">ខ្មែរ</button>
+      </form>
+      <form action="{% url 'set_language' %}" method="post" style="margin:0;">
+        {% csrf_token %}
+        <input name="next" type="hidden" value="{{ request.get_full_path }}">
+        <input type="hidden" name="language" value="en">
+        <button type="submit" class="mc-lang-pill {% if CURRENT_LANG == 'en' %}mc-lang-active{% endif %}">EN</button>
+      </form>
+      <form action="{% url 'set_language' %}" method="post" style="margin:0;">
+        {% csrf_token %}
+        <input name="next" type="hidden" value="{{ request.get_full_path }}">
+        <input type="hidden" name="language" value="zh">
+        <button type="submit" class="mc-lang-pill {% if CURRENT_LANG == 'zh' %}mc-lang-active{% endif %}">中文</button>
+      </form>
+      <form action="{% url 'set_language' %}" method="post" style="margin:0;">
+        {% csrf_token %}
+        <input name="next" type="hidden" value="{{ request.get_full_path }}">
+        <input type="hidden" name="language" value="fr">
+        <button type="submit" class="mc-lang-pill {% if CURRENT_LANG == 'fr' %}mc-lang-active{% endif %}">FR</button>
+      </form>
+    </div>
+
+    {# Profile dropdown #}
+    <div class="dropdown">
+      <button class="mc-profile-btn dropdown-toggle" type="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+        {% if request.user.profile_picture %}
+          <img src="{{ request.user.profile_picture.url }}" class="mc-profile-av" alt="">
+        {% else %}
+          <div class="mc-profile-av">{{ request.user.first_name|first|upper }}</div>
+        {% endif %}
+        <div class="d-none d-lg-block">
+          <div class="mc-profile-name">{{ request.user.get_full_name }}</div>
+          <div class="mc-profile-role">{{ request.user.get_role_display }}</div>
+        </div>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end shadow-sm"
+          style="border-radius:12px;border:1px solid #E8EEF6;min-width:200px;font-size:.8rem;">
+        <li class="px-3 py-2 border-bottom">
+          <div class="fw-semibold text-dark">{{ request.user.get_full_name }}</div>
+          <div class="text-muted" style="font-size:.7rem;">{{ request.user.email }}</div>
+        </li>
+        <li>
+          <a class="dropdown-item py-2" href="{% url 'accounts:profile' %}">
+            <i class="bi bi-person me-2 text-muted"></i>{% trans "My Profile" %}
+          </a>
+        </li>
+        {% if request.user.is_staff %}
+        <li>
+          <a class="dropdown-item py-2" href="{% url 'admin:index' %}">
+            <i class="bi bi-gear me-2 text-muted"></i>{% trans "Admin Panel" %}
+          </a>
+        </li>
+        {% endif %}
+        <li><hr class="dropdown-divider my-1"></li>
+        <li>
+          <a class="dropdown-item py-2 text-danger"
+             href="{% url 'accounts:logout' %}"
+             id="mc-logout-btn"
+             data-confirm="{% trans 'Are you sure you want to logout?' %}">
+            <i class="bi bi-box-arrow-right me-2"></i>{% trans "Sign Out" %}
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</div>

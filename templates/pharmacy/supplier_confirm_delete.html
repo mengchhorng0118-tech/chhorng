@@ -1,0 +1,19 @@
+{% extends "base/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Delete Supplier" %} — MedCore{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="mc-panel" style="text-align:center;padding:2.5rem 2rem;">
+      <div style="width:70px;height:70px;border-radius:18px;background:#fef2f2;display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#dc2626;margin:0 auto 1.2rem;"><i class="bi bi-trash3-fill"></i></div>
+      <h5 style="font-weight:800;color:#0f172a;margin-bottom:.5rem;">{% trans "Delete Supplier?" %}</h5>
+      <p style="color:#64748b;font-size:.84rem;margin-bottom:1.5rem;">{% trans "Delete" %} <strong>{{ object.name }}</strong>? {% trans "This cannot be undone." %}</p>
+      <form method="post" style="display:flex;gap:.7rem;justify-content:center;">
+        {% csrf_token %}
+        <button type="submit" style="display:inline-flex;align-items:center;gap:5px;background:#dc2626;color:#fff;border:none;border-radius:9px;padding:9px 20px;font-size:.8rem;font-weight:600;cursor:pointer;"><i class="bi bi-trash3"></i>{% trans "Delete" %}</button>
+        <a href="{% url 'pharmacy:supplier_list' %}" style="display:inline-flex;align-items:center;background:#F8FAFC;color:#475569;border-radius:9px;padding:9px 20px;font-size:.8rem;font-weight:600;text-decoration:none;border:1.5px solid #E8EEF6;">{% trans "Cancel" %}</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

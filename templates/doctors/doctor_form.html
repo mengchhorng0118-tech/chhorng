@@ -1,0 +1,276 @@
+﻿{% extends "base/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ page_title }} — MedCore{% endblock %}
+
+{% block extra_css %}
+<style>
+.df-section { margin-bottom: 1.75rem; }
+.df-section-title {
+  font-size: .72rem; font-weight: 700; color: #94a3b8;
+  text-transform: uppercase; letter-spacing: .08em;
+  margin-bottom: .9rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.df-section-title::before {
+  content: ''; width: 3px; height: 14px;
+  background: #2563eb; border-radius: 2px; flex-shrink: 0;
+}
+.df-section-title::after {
+  content: ''; flex: 1; height: 1px; background: #F1F5F9;
+}
+.df-label {
+  font-size: .74rem; font-weight: 600; color: #475569;
+  display: block; margin-bottom: .3rem;
+}
+.df-required { color: #dc2626; }
+.df-hint { font-size: .68rem; color: #94a3b8; margin-top: .2rem; }
+.df-error { font-size: .7rem; color: #dc2626; margin-top: .2rem; }
+
+/* Override base form styles for this page */
+.mc-form-input, .mc-form-select {
+  display: block; width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid #E8EEF6;
+  border-radius: 10px;
+  font-size: .84rem; color: #334155;
+  background: #fff; outline: none;
+  transition: border-color .15s, box-shadow .15s;
+  font-family: 'Inter','Noto Sans Khmer',sans-serif;
+}
+.mc-form-input:focus, .mc-form-select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,.09);
+}
+textarea.mc-form-input { resize: vertical; min-height: 90px; }
+.mc-form-file {
+  display: block; width: 100%;
+  padding: 8px 12px;
+  border: 1.5px dashed #E8EEF6;
+  border-radius: 10px;
+  font-size: .82rem; cursor: pointer;
+  background: #FAFBFF;
+  transition: border-color .15s;
+}
+.mc-form-file:hover { border-color: #2563eb; }
+
+/* Photo preview */
+.df-photo-preview {
+  width: 80px; height: 80px; border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #EFF6FF;
+  box-shadow: 0 4px 12px rgba(37,99,235,.15);
+  display: none;
+}
+.df-photo-init {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: linear-gradient(135deg,#2563eb,#0ea5e9);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; font-weight: 800; color: #fff;
+  border: 3px solid #EFF6FF;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+{# Breadcrumb #}
+<nav style="font-size:.76rem;color:#94a3b8;margin-bottom:1.2rem;display:flex;align-items:center;gap:5px;">
+  <a href="{% url 'doctors:list' %}" style="color:#2563eb;text-decoration:none;">
+    <i class="bi bi-person-badge me-1"></i>{% trans "Doctors" %}
+  </a>
+  <i class="bi bi-chevron-right" style="font-size:.6rem;"></i>
+  <span>{{ page_title }}</span>
+</nav>
+
+<div class="row g-4">
+
+  {# ── Left: Preview card ── #}
+  <div class="col-lg-3">
+    <div class="mc-panel" style="padding:1.5rem;text-align:center;position:sticky;top:80px;">
+      <div id="photoWrap" class="mx-auto mb-3" style="width:80px;">
+        {% if form.instance.pk and form.instance.photo %}
+          <img src="{{ form.instance.photo.url }}" class="df-photo-preview" id="photoPreview" style="display:block;">
+        {% else %}
+          <div class="df-photo-init mx-auto" id="photoInit">
+            <i class="bi bi-person-fill"></i>
+          </div>
+          <img id="photoPreview" class="df-photo-preview" alt="">
+        {% endif %}
+      </div>
+      <div style="font-size:.78rem;color:#94a3b8;margin-bottom:1.2rem;">{% trans "Profile photo preview" %}</div>
+
+      <div style="text-align:left;display:flex;flex-direction:column;gap:.5rem;">
+        <div style="font-size:.64rem;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.07em;">{% trans "Quick Info" %}</div>
+        <div style="font-size:.78rem;color:#475569;"><i class="bi bi-info-circle me-2 text-muted"></i>{% trans "Fill all required fields" %} <span style="color:#dc2626;">*</span></div>
+        <div style="font-size:.78rem;color:#475569;"><i class="bi bi-camera me-2 text-muted"></i>{% trans "Upload JPG/PNG photo" %}</div>
+        <div style="font-size:.78rem;color:#475569;"><i class="bi bi-calendar-check me-2 text-muted"></i>{% trans "Set schedule after saving" %}</div>
+      </div>
+    </div>
+  </div>
+
+  {# ── Right: Form ── #}
+  <div class="col-lg-9">
+    <div class="mc-panel">
+      {# Form header #}
+      <div style="padding:1.3rem 1.5rem 1rem;border-bottom:1px solid #F1F5F9;display:flex;align-items:center;gap:.8rem;">
+        <div style="width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#2563eb,#0ea5e9);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;flex-shrink:0;">
+          <i class="bi bi-person-badge-fill"></i>
+        </div>
+        <div>
+          <h5 style="font-weight:800;color:#0f172a;margin:0;">{{ page_title }}</h5>
+          <div style="font-size:.7rem;color:#94a3b8;font-family:'Noto Sans Khmer',sans-serif;">
+            {% if form.instance.pk %}
+              Dr. {{ form.instance.user.get_full_name }} · {{ form.instance.doctor_code }}
+            {% else %}
+              {% trans "Register a new doctor into the system" %}
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <form method="post" enctype="multipart/form-data" novalidate style="padding:1.5rem;">
+        {% csrf_token %}
+
+        {# ── Section: Account & Identity ── #}
+        <div class="df-section">
+          <div class="df-section-title">
+            <i class="bi bi-person-fill" style="color:#2563eb;"></i>
+            {% trans "Account & Identity" %}
+          </div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="df-label">{{ form.user.label }} <span class="df-required">*</span></label>
+              {{ form.user }}
+              {% if form.user.errors %}<div class="df-error">{{ form.user.errors.0 }}</div>{% endif %}
+              <div class="df-hint">{% trans "Must be a user with Doctor role." %}</div>
+            </div>
+            <div class="col-md-6">
+              <label class="df-label">{{ form.department.label }}</label>
+              {{ form.department }}
+              {% if form.department.errors %}<div class="df-error">{{ form.department.errors.0 }}</div>{% endif %}
+            </div>
+          </div>
+        </div>
+
+        {# ── Section: Professional Info ── #}
+        <div class="df-section">
+          <div class="df-section-title">
+            <i class="bi bi-award-fill" style="color:#059669;"></i>
+            {% trans "Professional Information" %}
+          </div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="df-label">{{ form.specialization.label }} <span class="df-required">*</span></label>
+              {{ form.specialization }}
+              {% if form.specialization.errors %}<div class="df-error">{{ form.specialization.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-md-6">
+              <label class="df-label">{{ form.consultation_fee.label }}</label>
+              <div style="position:relative;">
+                <span style="position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:.85rem;font-weight:700;">$</span>
+                <input type="number" name="consultation_fee"
+                       value="{{ form.consultation_fee.value|default:'' }}"
+                       class="mc-form-input"
+                       style="padding-left:26px;"
+                       step="0.01" min="0"
+                       placeholder="0.00">
+              </div>
+              {% if form.consultation_fee.errors %}<div class="df-error">{{ form.consultation_fee.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-12">
+              <label class="df-label">{{ form.qualification.label }}</label>
+              {{ form.qualification }}
+              {% if form.qualification.errors %}<div class="df-error">{{ form.qualification.errors.0 }}</div>{% endif %}
+              <div class="df-hint">{% trans "e.g. MBBS, MD, Cardiology Fellowship, PhD" %}</div>
+            </div>
+          </div>
+        </div>
+
+        {# ── Section: Photo & Bio ── #}
+        <div class="df-section">
+          <div class="df-section-title">
+            <i class="bi bi-camera-fill" style="color:#7c3aed;"></i>
+            {% trans "Photo & Biography" %}
+          </div>
+          <div class="row g-3">
+            <div class="col-md-5">
+              <label class="df-label">{{ form.photo.label }}</label>
+              {{ form.photo }}
+              {% if form.photo.errors %}<div class="df-error">{{ form.photo.errors.0 }}</div>{% endif %}
+              <div class="df-hint">{% trans "JPG or PNG, max 5MB. Displays on public profile." %}</div>
+            </div>
+            <div class="col-md-7">
+              <label class="df-label">{{ form.bio.label }}</label>
+              {{ form.bio }}
+              {% if form.bio.errors %}<div class="df-error">{{ form.bio.errors.0 }}</div>{% endif %}
+            </div>
+          </div>
+        </div>
+
+        {# ── Section: Status ── #}
+        <div class="df-section">
+          <div class="df-section-title">
+            <i class="bi bi-toggle-on" style="color:#d97706;"></i>
+            {% trans "Status" %}
+          </div>
+          <div style="display:flex;align-items:center;gap:.8rem;padding:.8rem 1rem;background:#F8FAFC;border-radius:10px;border:1.5px solid #F1F5F9;">
+            {{ form.is_active }}
+            <div>
+              <label class="df-label" style="margin:0;cursor:pointer;" for="{{ form.is_active.id_for_label }}">
+                {% trans "Doctor is Active" %}
+              </label>
+              <div class="df-hint">{% trans "Inactive doctors are hidden from the public website." %}</div>
+            </div>
+          </div>
+        </div>
+
+        {# ── Buttons ── #}
+        <div style="display:flex;gap:.7rem;padding-top:1rem;border-top:1px solid #F1F5F9;">
+          <button type="submit" class="mc-cta-btn">
+            <i class="bi bi-check-lg me-1"></i>
+            {% if form.instance.pk %}{% trans "Update Doctor" %}{% else %}{% trans "Register Doctor" %}{% endif %}
+          </button>
+          <a href="{% url 'doctors:list' %}"
+             style="display:inline-flex;align-items:center;gap:5px;padding:8px 18px;border-radius:9px;border:1.5px solid #E8EEF6;color:#64748b;font-size:.8rem;font-weight:600;text-decoration:none;transition:background .12s;">
+            <i class="bi bi-x-lg me-1"></i>{% trans "Cancel" %}
+          </a>
+          {% if form.instance.pk %}
+          <a href="{% url 'doctors:detail' form.instance.pk %}"
+             style="display:inline-flex;align-items:center;gap:5px;padding:8px 18px;border-radius:9px;background:#f5f3ff;color:#7c3aed;font-size:.8rem;font-weight:600;text-decoration:none;margin-left:auto;">
+            <i class="bi bi-eye me-1"></i>{% trans "View Profile" %}
+          </a>
+          {% endif %}
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// ── Live photo preview ───────────────────────────
+(function() {
+  var input   = document.querySelector('input[type="file"][name="photo"]');
+  var preview = document.getElementById('photoPreview');
+  var init    = document.getElementById('photoInit');
+  if (!input || !preview) return;
+
+  input.addEventListener('change', function() {
+    var file = input.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      preview.src = e.target.result;
+      preview.style.display = 'block';
+      if (init) init.style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  });
+})();
+</script>
+{% endblock %}

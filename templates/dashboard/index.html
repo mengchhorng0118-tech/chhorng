@@ -1,0 +1,1084 @@
+﻿{% extends "base/base.html" %}
+{% load i18n %}
+
+{% block title %}MedCore | Dashboard{% endblock %}
+
+{% block extra_css %}
+<style>
+/* ═══════════════════════════════════════════════════════════
+   MEDCORE — PREMIUM DASHBOARD
+   Clean, modern, professional healthcare SaaS
+═══════════════════════════════════════════════════════════ */
+
+/* ── Page background ── */
+#mc-main { background: #F0F4FF; padding: 1.5rem 1.75rem; }
+
+/* ════════════════════════════════
+   WELCOME BANNER
+════════════════════════════════ */
+.db-banner {
+  background: linear-gradient(130deg, #1e3a8a 0%, #2563eb 45%, #0891b2 100%);
+  border-radius: 20px;
+  padding: 2rem 2.5rem;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 8px 32px rgba(37,99,235,.30);
+}
+.db-banner::before {
+  content: '';
+  position: absolute; right: -40px; top: -60px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.06);
+  pointer-events: none;
+}
+.db-banner::after {
+  content: '';
+  position: absolute; right: 160px; bottom: -100px;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.04);
+  pointer-events: none;
+}
+.db-banner-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  margin: 0 0 .3rem;
+  line-height: 1.2;
+}
+.db-banner-sub {
+  font-size: .82rem;
+  opacity: .78;
+  margin: 0 0 1rem;
+  font-family: 'Noto Sans Khmer','Inter',sans-serif;
+}
+.db-banner-date {
+  font-size: .76rem;
+  opacity: .65;
+  margin-bottom: 1.2rem;
+  display: flex; align-items: center; gap: 5px;
+}
+.db-banner-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+.db-banner-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 18px;
+  border-radius: 10px;
+  font-size: .78rem; font-weight: 600;
+  text-decoration: none;
+  transition: all .15s;
+  border: 1.5px solid rgba(255,255,255,.35);
+  backdrop-filter: blur(4px);
+}
+.db-banner-btn-solid {
+  background: rgba(255,255,255,.18);
+  color: #fff;
+}
+.db-banner-btn-solid:hover { background: rgba(255,255,255,.28); color: #fff; }
+.db-banner-btn-outline {
+  background: transparent;
+  color: rgba(255,255,255,.85);
+}
+.db-banner-btn-outline:hover { background: rgba(255,255,255,.12); color: #fff; }
+
+.db-banner-graphic {
+  position: absolute;
+  right: 2.5rem; top: 50%;
+  transform: translateY(-50%);
+  width: 110px; height: 110px;
+  border-radius: 24px;
+  background: rgba(255,255,255,.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3.5rem;
+  color: rgba(255,255,255,.55);
+  border: 1.5px solid rgba(255,255,255,.15);
+}
+
+/* ════════════════════════════════
+   KPI CARDS
+════════════════════════════════ */
+.db-kpi {
+  background: #fff;
+  border-radius: 18px;
+  padding: 1.4rem 1.5rem 1.2rem;
+  box-shadow: 0 1px 3px rgba(30,58,138,.06), 0 6px 20px rgba(30,58,138,.06);
+  transition: transform .2s ease, box-shadow .2s ease;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(226,232,240,.8);
+}
+.db-kpi:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 8px rgba(30,58,138,.08), 0 16px 40px rgba(30,58,138,.12);
+}
+/* Accent bar at bottom */
+.db-kpi::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0; right: 0;
+  height: 3px;
+  opacity: 0;
+  transition: opacity .2s;
+  border-radius: 0 0 18px 18px;
+}
+.db-kpi:hover::after { opacity: 1; }
+.db-kpi-blue::after   { background: linear-gradient(90deg,#2563eb,#60a5fa); }
+.db-kpi-cyan::after   { background: linear-gradient(90deg,#0891b2,#22d3ee); }
+.db-kpi-green::after  { background: linear-gradient(90deg,#059669,#34d399); }
+.db-kpi-purple::after { background: linear-gradient(90deg,#7c3aed,#a78bfa); }
+.db-kpi-red::after    { background: linear-gradient(90deg,#dc2626,#f87171); }
+.db-kpi-amber::after  { background: linear-gradient(90deg,#d97706,#fbbf24); }
+
+.db-kpi-header {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; margin-bottom: 1rem;
+}
+.db-kpi-icon {
+  width: 48px; height: 48px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0;
+}
+.db-ic-blue   { background: rgba(37,99,235,.1);   color: #2563eb; }
+.db-ic-cyan   { background: rgba(8,145,178,.1);   color: #0891b2; }
+.db-ic-green  { background: rgba(5,150,105,.1);   color: #059669; }
+.db-ic-purple { background: rgba(124,58,237,.1);  color: #7c3aed; }
+.db-ic-red    { background: rgba(220,38,38,.1);   color: #dc2626; }
+.db-ic-amber  { background: rgba(217,119,6,.1);   color: #d97706; }
+.db-ic-teal   { background: rgba(13,148,136,.1);  color: #0d9488; }
+
+.db-kpi-badge {
+  font-size: .64rem; font-weight: 700;
+  border-radius: 20px; padding: 3px 10px;
+  white-space: nowrap; letter-spacing: .02em;
+}
+.db-b-blue   { background: #eff6ff; color: #2563eb; }
+.db-b-green  { background: #ecfdf5; color: #059669; }
+.db-b-orange { background: #fff7ed; color: #c2410c; }
+.db-b-red    { background: #fef2f2; color: #dc2626; }
+.db-b-purple { background: #f5f3ff; color: #7c3aed; }
+.db-b-warn   { background: #fffbeb; color: #d97706; }
+
+.db-kpi-num {
+  font-size: 2rem; font-weight: 800; color: #0f172a;
+  line-height: 1; margin-bottom: .25rem;
+  letter-spacing: -.02em;
+}
+.db-kpi-label {
+  font-size: .68rem; font-weight: 700; color: #64748b;
+  text-transform: uppercase; letter-spacing: .07em;
+}
+.db-kpi-label-km {
+  font-family: 'Noto Sans Khmer','Inter',sans-serif;
+  font-size: .68rem; color: #94a3b8; display: block; margin-bottom: 2px;
+}
+.db-kpi-sub {
+  font-size: .7rem; color: #94a3b8; margin-top: .3rem;
+}
+.db-kpi-sub a { color: #2563eb; }
+
+/* Trend indicators */
+.db-trend { font-size: .7rem; font-weight: 700; margin-top: .3rem; display: flex; align-items: center; gap: 3px; }
+.db-trend-up   { color: #059669; }
+.db-trend-down { color: #dc2626; }
+.db-trend-neutral { color: #94a3b8; }
+
+/* ════════════════════════════════
+   SECTION HEADING
+════════════════════════════════ */
+.db-section-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 1.5rem 0 .75rem;
+}
+.db-section-title {
+  font-size: .78rem; font-weight: 700;
+  color: #64748b; text-transform: uppercase; letter-spacing: .08em;
+  display: flex; align-items: center; gap: 8px;
+}
+.db-section-title::before {
+  content: ''; width: 3px; height: 14px;
+  background: #2563eb; border-radius: 2px;
+}
+
+/* ════════════════════════════════
+   PANELS
+════════════════════════════════ */
+.db-panel {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 1px 3px rgba(30,58,138,.05), 0 6px 20px rgba(30,58,138,.05);
+  border: 1px solid rgba(226,232,240,.8);
+  overflow: hidden;
+  height: 100%;
+}
+.db-panel-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 1.4rem .8rem;
+  border-bottom: 1px solid #F1F5F9;
+}
+.db-panel-title {
+  font-size: .88rem; font-weight: 700; color: #0f172a; margin: 0;
+}
+.db-panel-title-km {
+  font-family: 'Noto Sans Khmer','Inter',sans-serif;
+  font-size: .75rem; color: #64748b; display: block; margin-bottom: 2px;
+}
+.db-panel-sub { font-size: .68rem; color: #94a3b8; margin: 2px 0 0; }
+.db-panel-link {
+  font-size: .7rem; font-weight: 600; color: #2563eb;
+  background: #eff6ff; border-radius: 8px;
+  padding: 4px 12px; text-decoration: none;
+  transition: background .15s; white-space: nowrap;
+}
+.db-panel-link:hover { background: #dbeafe; color: #1d4ed8; }
+
+/* ════════════════════════════════
+   QUEUE TABLE
+════════════════════════════════ */
+.db-table { width: 100%; border-collapse: collapse; }
+.db-table thead tr { background: #F8FAFF; }
+.db-table th {
+  font-size: .62rem; font-weight: 700; color: #94a3b8;
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: .65rem 1.1rem; border-bottom: 1px solid #F1F5F9;
+  white-space: nowrap;
+}
+.db-table th small {
+  display: block; font-size: .57rem; color: #cbd5e1;
+  font-weight: 400; margin-top: 1px;
+  font-family: 'Noto Sans Khmer','Inter',sans-serif;
+}
+.db-table td {
+  padding: .65rem 1.1rem; font-size: .79rem; color: #334155;
+  border-bottom: 1px solid #F8FAFC; vertical-align: middle;
+}
+.db-table tbody tr:last-child td { border-bottom: none; }
+.db-table tbody tr { transition: background .1s; }
+.db-table tbody tr:hover td { background: #F8FAFF; }
+
+/* Patient code chip */
+.db-code {
+  font-family: 'JetBrains Mono','Courier New',monospace;
+  font-size: .7rem; font-weight: 700; color: #2563eb;
+  background: #eff6ff; border-radius: 7px;
+  padding: 2px 9px; white-space: nowrap;
+}
+
+/* Avatar */
+.db-av {
+  width: 32px; height: 32px; border-radius: 9px;
+  color: #fff; font-size: .72rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.db-av-c1 { background: linear-gradient(135deg,#2563eb,#60a5fa); }
+.db-av-c2 { background: linear-gradient(135deg,#7c3aed,#a78bfa); }
+.db-av-c3 { background: linear-gradient(135deg,#059669,#34d399); }
+.db-av-c4 { background: linear-gradient(135deg,#c2410c,#fb923c); }
+.db-av-c5 { background: linear-gradient(135deg,#0d9488,#2dd4bf); }
+.db-av-c6 { background: linear-gradient(135deg,#dc2626,#f87171); }
+.db-av-c7 { background: linear-gradient(135deg,#0891b2,#22d3ee); }
+.db-av-c8 { background: linear-gradient(135deg,#4f46e5,#818cf8); }
+
+/* Status pills */
+.db-pill {
+  display: inline-block; font-size: .64rem; font-weight: 700;
+  border-radius: 20px; padding: 3px 10px; white-space: nowrap;
+  font-family: 'Noto Sans Khmer','Inter',sans-serif;
+}
+.db-pill-pending    { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+.db-pill-confirmed  { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
+.db-pill-checked_in { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+.db-pill-completed  { background: #f0fdf4; color: #15803d; border: 1px solid #86efac; }
+.db-pill-cancelled  { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+
+/* Action buttons */
+.db-act {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: .68rem; font-weight: 600;
+  padding: 4px 10px; border-radius: 7px;
+  text-decoration: none; transition: all .12s;
+}
+.db-act:hover { transform: translateY(-1px); }
+.db-act-view  { background: #eff6ff; color: #2563eb; }
+.db-act-view:hover { background: #dbeafe; }
+
+/* ════════════════════════════════
+   WEEK STRIP CALENDAR
+════════════════════════════════ */
+.db-week {
+  display: flex; gap: 5px;
+  padding: .7rem 1.4rem .4rem;
+}
+.db-wday {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; gap: 3px;
+  padding: .45rem .2rem; border-radius: 11px;
+  transition: background .15s;
+}
+.db-wday:hover { background: #F1F5F9; }
+.db-wd-dow { font-size: .56rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; }
+.db-wd-num { font-size: .88rem; font-weight: 700; color: #334155; }
+.db-wd-dot { width: 5px; height: 5px; border-radius: 50%; background: #2563eb; }
+.db-wday-today { background: #2563eb !important; }
+.db-wday-today .db-wd-dow,
+.db-wday-today .db-wd-num { color: #fff; }
+.db-wday-today .db-wd-dot { background: rgba(255,255,255,.8); }
+
+/* ════════════════════════════════
+   UPCOMING APPOINTMENTS
+════════════════════════════════ */
+.db-upcoming {
+  display: flex; align-items: center; gap: .7rem;
+  padding: .55rem 1.4rem;
+  border-bottom: 1px solid #F8FAFC;
+  transition: background .1s;
+}
+.db-upcoming:hover { background: #F8FAFF; }
+.db-upcoming:last-child { border-bottom: none; }
+.db-time-pill {
+  font-size: .64rem; font-weight: 700; color: #2563eb;
+  background: #eff6ff; border-radius: 7px;
+  padding: 3px 9px; white-space: nowrap; flex-shrink: 0;
+}
+.db-dept-tag {
+  font-size: .6rem; color: #94a3b8;
+  background: #F8FAFC; border-radius: 6px;
+  padding: 2px 7px; white-space: nowrap;
+  border: 1px solid #F1F5F9; flex-shrink: 0;
+}
+
+/* ════════════════════════════════
+   QUICK ACTIONS
+════════════════════════════════ */
+.db-qa-wrap {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: .6rem;
+  padding: .9rem 1.1rem 1rem;
+}
+.db-qa {
+  display: flex; flex-direction: column; align-items: center; gap: .4rem;
+  padding: .75rem .4rem; border-radius: 12px;
+  background: #F8FAFF; border: 1.5px solid transparent;
+  color: #334155; font-size: .64rem; font-weight: 600;
+  text-align: center; text-decoration: none;
+  transition: all .15s;
+}
+.db-qa:hover {
+  background: #eff6ff; border-color: #bfdbfe;
+  color: #2563eb; transform: translateY(-2px);
+}
+.db-qa:hover .db-qa-ic { background: #2563eb; color: #fff; }
+.db-qa-ic {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: #fff; display: flex; align-items: center;
+  justify-content: center; font-size: .95rem; color: #475569;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  transition: background .15s, color .15s;
+}
+
+/* ════════════════════════════════
+   STOCK ALERTS
+════════════════════════════════ */
+.db-stock {
+  display: flex; align-items: center; gap: .7rem;
+  padding: .55rem 1.4rem;
+  border-bottom: 1px solid #F8FAFC;
+}
+.db-stock:last-child { border-bottom: none; }
+.db-s-dot {
+  width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+}
+.db-s-yellow { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,.2); }
+.db-s-red    { background: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,.2); }
+.db-s-orange { background: #ea580c; box-shadow: 0 0 0 3px rgba(234,88,12,.2); }
+
+/* ════════════════════════════════
+   ACTIVITY LOG
+════════════════════════════════ */
+.db-log {
+  display: flex; align-items: flex-start; gap: .7rem;
+  padding: .5rem 1.4rem;
+  border-bottom: 1px solid #F8FAFC;
+}
+.db-log:last-child { border-bottom: none; }
+.db-log-av {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: #eff6ff; color: #2563eb;
+  font-size: .68rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+
+/* ════════════════════════════════
+   EMPTY STATE
+════════════════════════════════ */
+.db-empty {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 2.5rem 1rem; color: #cbd5e1; text-align: center;
+}
+.db-empty i { font-size: 2.2rem; margin-bottom: .5rem; }
+.db-empty p { font-size: .78rem; color: #94a3b8; margin: 0; }
+</style>
+{% endblock %}
+
+{% block content %}
+
+{# ═══════════════════════════════════
+   WELCOME BANNER
+═══════════════════════════════════ #}
+<div class="db-banner">
+  <div class="db-banner-graphic d-none d-lg-flex">
+    <i class="bi bi-hospital-fill"></i>
+  </div>
+  <div style="max-width:600px;position:relative;z-index:1;">
+    <div class="db-banner-date">
+      <i class="bi bi-calendar3"></i>
+      {{ today|date:"l, j F Y" }}
+    </div>
+    <h2 class="db-banner-title">Welcome back, {{ request.user.get_full_name }}! 👋</h2>
+    <p class="db-banner-sub">
+      ស្វាគមន៍មក MedCore — {{ request.user.get_role_display }}
+    </p>
+    <div class="db-banner-actions">
+      <a href="{% url 'patients:create' %}" class="db-banner-btn db-banner-btn-solid">
+        <i class="bi bi-person-plus-fill"></i>
+        {% trans "New Patient" %}
+      </a>
+      <a href="{% url 'appointments:create' %}" class="db-banner-btn db-banner-btn-outline">
+        <i class="bi bi-calendar-plus-fill"></i>
+        {% trans "New Appointment" %}
+      </a>
+    </div>
+  </div>
+</div>
+
+{# ═══════════════════════════════════
+   KPI CARDS — ROW 1
+═══════════════════════════════════ #}
+<div class="db-section-head">
+  <span class="db-section-title">{% trans "Overview" %}</span>
+  <span style="font-size:.7rem;color:#94a3b8;">{{ today|date:"F j, Y" }}</span>
+</div>
+
+<div class="row g-3 mb-2">
+
+  {# Total Patients #}
+  <div class="col-sm-6 col-lg-4 col-xl-2">
+    <div class="db-kpi db-kpi-blue">
+      <div class="db-kpi-header">
+        <div class="db-kpi-icon db-ic-blue"><i class="bi bi-people-fill"></i></div>
+        <span class="db-kpi-badge db-b-blue">Patients</span>
+      </div>
+      <div class="db-kpi-num" data-countup="{{ total_patients }}">{{ total_patients|default:0 }}</div>
+      <div class="db-kpi-label">
+        <span class="db-kpi-label-km">អ្នកជំងឺសរុប</span>
+        Total Patients
+      </div>
+      <div class="db-trend db-trend-up"><i class="bi bi-arrow-up-short"></i> {{ patients_today }} {% trans "registered today" %}</div>
+    </div>
+  </div>
+
+  {# Appointments Today #}
+  <div class="col-sm-6 col-lg-4 col-xl-2">
+    <div class="db-kpi db-kpi-cyan">
+      <div class="db-kpi-header">
+        <div class="db-kpi-icon db-ic-cyan"><i class="bi bi-calendar2-check-fill"></i></div>
+        <span class="db-kpi-badge db-b-blue">{{ appts_confirmed_count }} ✓</span>
+      </div>
+      <div class="db-kpi-num" data-countup="{{ appts_today_count }}">{{ appts_today_count|default:0 }}</div>
+      <div class="db-kpi-label">
+        <span class="db-kpi-label-km">ការណាត់ជួបថ្ងៃនេះ</span>
+        Appointments Today
+      </div>
+      <div class="db-kpi-sub">{{ appts_pending_count }} <span style="font-family:'Noto Sans Khmer',sans-serif;">រង់ចាំ</span></div>
+    </div>
+  </div>
+
+  {# Today Revenue #}
+  <div class="col-sm-6 col-lg-4 col-xl-2">
+    <div class="db-kpi db-kpi-green">
+      <div class="db-kpi-header">
+        <div class="db-kpi-icon db-ic-green"><i class="bi bi-cash-stack"></i></div>
+        {% if revenue_today_pct is not None %}
+          <span class="db-kpi-badge {% if revenue_today_pct >= 0 %}db-b-green{% else %}db-b-red{% endif %}">
+            {% if revenue_today_pct >= 0 %}↑{% else %}↓{% endif %}{{ revenue_today_pct|cut:"-" }}%
+          </span>
+        {% endif %}
+      </div>
+      <div class="db-kpi-num">${{ revenue_today|floatformat:2 }}</div>
+      <div class="db-kpi-label">
+        <span class="db-kpi-label-km">ចំណូលថ្ងៃនេះ</span>
+        Today's Revenue
+      </div>
+      <div class="db-kpi-sub">{% trans "vs yesterday" %} ${{ revenue_yesterday|floatformat:2 }}</div>
+    </div>
+  </div>
+
+  {# Monthly Revenue #}
+  <div class="col-sm-6 col-lg-4 col-xl-2">
+    <div class="db-kpi db-kpi-purple">
+      <div class="db-kpi-header">
+        <div class="db-kpi-icon db-ic-purple"><i class="bi bi-graph-up-arrow"></i></div>
+        {% if revenue_month_pct is not None %}
+          <span class="db-kpi-badge {% if revenue_month_pct >= 0 %}db-b-purple{% else %}db-b-orange{% endif %}">
+            {% if revenue_month_pct >= 0 %}↑{% else %}↓{% endif %}{{ revenue_month_pct|cut:"-" }}%
+          </span>
+        {% endif %}
+      </div>
+      <div class="db-kpi-num">${{ revenue_this_month|floatformat:0 }}</div>
+      <div class="db-kpi-label">
+        <span class="db-kpi-label-km">ចំណូលខែនេះ</span>
+        Monthly Revenue
+      </div>
+      <div class="db-kpi-sub">{% trans "Current month" %}</div>
+    </div>
+  </div>
+
+  {# Pending Bills #}
+  <div class="col-sm-6 col-lg-4 col-xl-2">
+    <div class="db-kpi db-kpi-red">
+      <div class="db-kpi-header">
+        <div class="db-kpi-icon db-ic-red"><i class="bi bi-receipt-cutoff"></i></div>
+        <span class="db-kpi-badge db-b-red">Unpaid</span>
+      </div>
+      <div class="db-kpi-num" data-countup="{{ pending_invoices_count }}">{{ pending_invoices_count|default:0 }}</div>
+      <div class="db-kpi-label">
+        <span class="db-kpi-label-km">វិក្កយបត្រមិនទាន់បង់</span>
+        Pending Bills
+      </div>
+      <div class="db-kpi-sub">${{ pending_balance|floatformat:2 }} {% trans "outstanding" %}</div>
+    </div>
+  </div>
+
+  {# Low Stock #}
+  <div class="col-sm-6 col-lg-4 col-xl-2">
+    <div class="db-kpi db-kpi-amber">
+      <div class="db-kpi-header">
+        <div class="db-kpi-icon db-ic-amber"><i class="bi bi-capsule-pill"></i></div>
+        {% if low_stock_count > 0 %}
+          <span class="db-kpi-badge db-b-warn">Attention</span>
+        {% else %}
+          <span class="db-kpi-badge db-b-green">OK</span>
+        {% endif %}
+      </div>
+      <div class="db-kpi-num" data-countup="{{ low_stock_count }}">{{ low_stock_count }}</div>
+      <div class="db-kpi-label">
+        <span class="db-kpi-label-km">ឱសថស្តុកទាប</span>
+        Low Stock Medicines
+      </div>
+      <div class="db-kpi-sub">
+        <a href="{% url 'pharmacy:medicine_list' %}">{% trans "Pharmacy inventory alerts" %}</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{# ═══════════════════════════════════
+   CHARTS ROW
+═══════════════════════════════════ #}
+<div class="db-section-head">
+  <span class="db-section-title">{% trans "Analytics" %}</span>
+</div>
+
+<div class="row g-3 mb-2">
+
+  {# Revenue Overview #}
+  <div class="col-lg-8">
+    <div class="db-panel">
+      <div class="db-panel-head">
+        <div>
+          <span class="db-panel-title-km">ទិដ្ឋភាពចំណូល</span>
+          <div class="db-panel-title">Revenue Overview</div>
+          <p class="db-panel-sub">{% trans "Monthly revenue — last 12 months" %}</p>
+        </div>
+        <span style="font-size:.7rem;font-weight:600;color:#2563eb;background:#eff6ff;border-radius:8px;padding:4px 12px;">Monthly</span>
+      </div>
+      <div style="padding:.5rem 1.4rem 1.2rem;">
+        <canvas id="chartRevenue" height="85"></canvas>
+      </div>
+    </div>
+  </div>
+
+  {# Appointment Status #}
+  <div class="col-lg-4">
+    <div class="db-panel">
+      <div class="db-panel-head">
+        <div>
+          <span class="db-panel-title-km">ស្ថានភាពការណាត់ជួប</span>
+          <div class="db-panel-title">Appointment Status</div>
+          <p class="db-panel-sub">{% trans "All time — by status" %}</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;padding:.5rem 1rem 1rem;">
+        <canvas id="chartApptDonut" style="max-height:195px;max-width:195px;"></canvas>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="row g-3 mb-2">
+  <div class="col-md-6">
+    <div class="db-panel">
+      <div class="db-panel-head">
+        <div>
+          <span class="db-panel-title-km">ការចុះឈ្មោះអ្នកជំងឺ</span>
+          <div class="db-panel-title">Patient Registrations</div>
+        </div>
+      </div>
+      <div style="padding:.5rem 1.4rem 1.2rem;">
+        <canvas id="chartPatients" height="120"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="db-panel">
+      <div class="db-panel-head">
+        <div>
+          <span class="db-panel-title-km">ការណាត់ជួបប្រចាំខែ</span>
+          <div class="db-panel-title">Monthly Appointments</div>
+        </div>
+      </div>
+      <div style="padding:.5rem 1.4rem 1.2rem;">
+        <canvas id="chartAppts" height="120"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+{# ═══════════════════════════════════
+   QUEUE TABLE + RIGHT PANEL
+═══════════════════════════════════ #}
+<div class="db-section-head">
+  <span class="db-section-title">{% trans "Today's Queue" %}</span>
+</div>
+
+<div class="row g-3 mb-2">
+
+  {# Patient Queue Table #}
+  <div class="col-xl-8">
+    <div class="db-panel">
+      <div class="db-panel-head">
+        <div>
+          <span class="db-panel-title-km">បញ្ជីចំបង — ការណាត់ជួបថ្ងៃនេះ</span>
+          <div class="db-panel-title">Today's Patient Queue</div>
+          <p class="db-panel-sub">{{ today|date:"l, F j, Y" }}</p>
+        </div>
+        <a href="{% url 'appointments:list' %}" class="db-panel-link">
+          {% trans "View All" %} <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+      </div>
+      <div class="table-responsive">
+        <table class="db-table">
+          <thead>
+            <tr>
+              <th style="width:40px;text-align:center;">ល.រ</th>
+              <th>Patient ID<small>លេខអ្នកជំងឺ</small></th>
+              <th>Patient Name<small>ឈ្មោះ</small></th>
+              <th>Age/Sex<small>អាយុ/ភេទ</small></th>
+              <th>Status<small>ស្ថានភាព</small></th>
+              <th>Doctor<small>វេជ្ជបណ្ឌិត</small></th>
+              <th>Time<small>ម៉ោង</small></th>
+              <th style="width:70px;"></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for appt in todays_appts %}
+            <tr>
+              <td style="text-align:center;font-weight:700;color:#94a3b8;font-size:.74rem;">{{ forloop.counter }}</td>
+              <td><span class="db-code">{{ appt.patient.patient_code }}</span></td>
+              <td>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div class="db-av db-av-c{{ forloop.counter }}">{{ appt.patient.first_name|first|upper }}</div>
+                  <div>
+                    <div style="font-weight:600;font-size:.78rem;color:#0f172a;">{{ appt.patient.get_full_name }}</div>
+                  </div>
+                </div>
+              </td>
+              <td style="color:#64748b;font-size:.75rem;">
+                {{ appt.patient.age }}y / {% if appt.patient.gender == 'M' %}M{% elif appt.patient.gender == 'F' %}F{% else %}O{% endif %}
+              </td>
+              <td>
+                <span class="db-pill db-pill-{{ appt.status }}">
+                  {% if appt.status == 'pending' %}រង់ចាំ
+                  {% elif appt.status == 'confirmed' %}បញ្ជាក់
+                  {% elif appt.status == 'checked_in' %}កំពុងពិគ្រោះ
+                  {% elif appt.status == 'completed' %}រួចរាល់
+                  {% elif appt.status == 'cancelled' %}បោះបង់
+                  {% else %}{{ appt.get_status_display }}{% endif %}
+                </span>
+              </td>
+              <td>
+                <div style="font-weight:600;font-size:.76rem;color:#0f172a;">Dr. {{ appt.doctor.user.last_name }}</div>
+                <div style="font-size:.66rem;color:#94a3b8;">{{ appt.doctor.department.name|default:"—" }}</div>
+              </td>
+              <td>
+                <span style="font-size:.7rem;font-weight:700;color:#2563eb;background:#eff6ff;border-radius:7px;padding:2px 8px;white-space:nowrap;">
+                  {{ appt.start_time|time:"H:i" }}
+                </span>
+              </td>
+              <td>
+                <a href="{% url 'appointments:detail' appt.pk %}" class="db-act db-act-view">
+                  <i class="bi bi-eye"></i>
+                </a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="8">
+                <div class="db-empty">
+                  <i class="bi bi-calendar-x" style="color:#dbeafe;"></i>
+                  <p style="font-family:'Noto Sans Khmer','Inter',sans-serif;font-size:.8rem;">គ្មានការណាត់ជួបថ្ងៃនេះ</p>
+                  <a href="{% url 'appointments:create' %}"
+                     style="margin-top:.6rem;display:inline-flex;align-items:center;gap:5px;background:#2563eb;color:#fff;border-radius:9px;padding:7px 16px;font-size:.75rem;font-weight:600;text-decoration:none;">
+                    <i class="bi bi-plus-lg"></i> {% trans "Book Appointment" %}
+                  </a>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  {# Right column #}
+  <div class="col-xl-4 d-flex flex-column gap-3">
+
+    {# Week calendar + upcoming #}
+    <div class="db-panel">
+      <div class="db-panel-head">
+        <div>
+          <span class="db-panel-title-km">ការណាត់ជួបខាងមុខ</span>
+          <div class="db-panel-title">Upcoming Appointments</div>
+        </div>
+        <a href="{% url 'appointments:list' %}" class="db-panel-link">{% trans "All" %}</a>
+      </div>
+      <div class="db-week">
+        {% for d in week_days %}
+        <div class="db-wday {% if d.is_today %}db-wday-today{% endif %}">
+          <span class="db-wd-dow">{{ d.dow }}</span>
+          <span class="db-wd-num">{{ d.num }}</span>
+          {% if d.has_appt %}<span class="db-wd-dot"></span>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      <div style="padding:.3rem 0 .3rem;">
+        {% for appt in upcoming_appts %}
+        <div class="db-upcoming">
+          <span class="db-time-pill">{{ appt.start_time|time:"H:i" }}</span>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:600;font-size:.76rem;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+              {{ appt.patient.get_full_name }}
+            </div>
+            <div style="font-size:.66rem;color:#94a3b8;">Dr. {{ appt.doctor.user.get_full_name }}</div>
+          </div>
+          <span class="db-dept-tag">{{ appt.doctor.department.name|default:"—"|truncatechars:9 }}</span>
+        </div>
+        {% empty %}
+        <div class="db-empty" style="padding:1.2rem 1rem;">
+          <i class="bi bi-calendar2" style="font-size:1.5rem;color:#dbeafe;"></i>
+          <p>{% trans "No upcoming appointments" %}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    {# Quick Actions #}
+    <div class="db-panel">
+      <div class="db-panel-head">
+        <div>
+          <span class="db-panel-title-km">សកម្មភាពរហ័ស</span>
+          <div class="db-panel-title">Quick Actions</div>
+        </div>
+      </div>
+      <div class="db-qa-wrap">
+        <a href="{% url 'patients:create' %}" class="db-qa">
+          <div class="db-qa-ic"><i class="bi bi-person-plus-fill"></i></div>
+          <span>ចុះឈ្មោះ<br>Patient</span>
+        </a>
+        <a href="{% url 'appointments:create' %}" class="db-qa">
+          <div class="db-qa-ic"><i class="bi bi-calendar-plus-fill"></i></div>
+          <span>ណាត់ជួប<br>Appt</span>
+        </a>
+        <a href="{% url 'encounters:create' %}" class="db-qa">
+          <div class="db-qa-ic"><i class="bi bi-clipboard2-pulse-fill"></i></div>
+          <span>ពិគ្រោះ<br>Consult</span>
+        </a>
+        <a href="{% url 'billing:create' %}" class="db-qa">
+          <div class="db-qa-ic"><i class="bi bi-receipt-cutoff"></i></div>
+          <span>វិក្កយបត្រ<br>Invoice</span>
+        </a>
+        <a href="{% url 'pharmacy:medicine_create' %}" class="db-qa">
+          <div class="db-qa-ic"><i class="bi bi-capsule-pill"></i></div>
+          <span>ឱសថ<br>Medicine</span>
+        </a>
+        <a href="{% url 'reports:financial' %}" class="db-qa">
+          <div class="db-qa-ic"><i class="bi bi-graph-up-arrow"></i></div>
+          <span>របាយការណ៍<br>Reports</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+{# ═══════════════════════════════════
+   BOTTOM ROW: PATIENTS + PHARMACY + ACTIVITY
+═══════════════════════════════════ #}
+<div class="db-section-head">
+  <span class="db-section-title">{% trans "Recent Activity" %}</span>
+</div>
+
+<div class="row g-3">
+
+  {# Recent Patients #}
+  <div class="col-lg-5">
+    <div class="db-panel">
+      <div class="db-panel-head">
+        <div>
+          <span class="db-panel-title-km">អ្នកជំងឺចុងក្រោយ</span>
+          <div class="db-panel-title">Recent Patients</div>
+        </div>
+        <a href="{% url 'patients:list' %}" class="db-panel-link">{% trans "View All" %}</a>
+      </div>
+      {% if recent_patients %}
+      <ul class="list-unstyled mb-0">
+        {% for p in recent_patients %}
+        <li style="display:flex;align-items:center;gap:10px;padding:.55rem 1.4rem;border-bottom:1px solid #F8FAFC;">
+          <div class="db-av db-av-c{{ forloop.counter }}">{{ p.first_name|first|upper }}</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:600;font-size:.78rem;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+              {{ p.get_full_name }}
+            </div>
+            <div style="font-size:.66rem;color:#94a3b8;">
+              {{ p.patient_code }} &middot; {{ p.get_gender_display }} &middot; {{ p.age }}y
+            </div>
+          </div>
+          <div style="font-size:.66rem;color:#94a3b8;white-space:nowrap;margin-right:.4rem;">{{ p.created_at|date:"M j" }}</div>
+          <a href="{% url 'patients:detail' p.pk %}" class="db-act db-act-view"><i class="bi bi-eye"></i></a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <div class="db-empty"><i class="bi bi-people" style="color:#dbeafe;"></i><p>{% trans "No patients yet." %}</p></div>
+      {% endif %}
+    </div>
+  </div>
+
+  {# Pharmacy Alerts #}
+  <div class="col-lg-3">
+    <div class="db-panel">
+      <div class="db-panel-head">
+        <div>
+          <span class="db-panel-title-km">សូចនាករឱសថ</span>
+          <div class="db-panel-title">Pharmacy Alerts</div>
+        </div>
+        <a href="{% url 'pharmacy:medicine_list' %}" class="db-panel-link">{% trans "View" %}</a>
+      </div>
+      {% if low_stock_list or expiring_soon %}
+      <div>
+        {% for med in low_stock_list|slice:":5" %}
+        <div class="db-stock">
+          <div class="db-s-dot {% if med.total_stock == 0 %}db-s-red{% else %}db-s-yellow{% endif %}"></div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:600;font-size:.75rem;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ med.name }}</div>
+            <div style="font-size:.66rem;color:#94a3b8;">{{ med.total_stock }} / {{ med.reorder_level }} {{ med.unit }}</div>
+          </div>
+          <i class="bi bi-exclamation-triangle-fill" style="color:#f59e0b;font-size:.82rem;flex-shrink:0;"></i>
+        </div>
+        {% endfor %}
+        {% for batch in expiring_soon|slice:":3" %}
+        <div class="db-stock">
+          <div class="db-s-dot db-s-orange"></div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:600;font-size:.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ batch.medicine.name }}</div>
+            <div style="font-size:.66rem;color:#94a3b8;">Exp: {{ batch.expiry_date|date:"M j, Y" }}</div>
+          </div>
+          <span style="font-size:.6rem;background:#fff7ed;color:#c2410c;border-radius:6px;padding:1px 7px;white-space:nowrap;border:1px solid #fed7aa;">Expiring</span>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="db-empty" style="padding:2rem;">
+        <i class="bi bi-check-circle-fill" style="font-size:1.8rem;color:#a7f3d0;"></i>
+        <p style="color:#059669;font-weight:600;margin-top:.4rem;">{% trans "All stock levels OK" %}</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  {# Activity Log #}
+  <div class="col-lg-4">
+    <div class="db-panel">
+      <div class="db-panel-head">
+        <div>
+          <span class="db-panel-title-km">សកម្មភាពចុងក្រោយ</span>
+          <div class="db-panel-title">Recent Activity</div>
+        </div>
+        {% if request.user.is_admin %}
+        <a href="{% url 'audit_logs:list' %}" class="db-panel-link">{% trans "All Logs" %}</a>
+        {% endif %}
+      </div>
+      {% if recent_logs %}
+      <ul class="list-unstyled mb-0">
+        {% for log in recent_logs|slice:":7" %}
+        <li class="db-log">
+          <div class="db-log-av">{{ log.user.first_name|first|upper|default:"S" }}</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:.74rem;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+              <strong>{{ log.user.get_full_name|default:"System" }}</strong>
+              <span style="color:#64748b;"> {{ log.get_action_display }} </span>{{ log.model_name }}
+            </div>
+            <div style="font-size:.64rem;color:#94a3b8;margin-top:1px;">
+              <i class="bi bi-clock me-1"></i>{{ log.timestamp|timesince }} {% trans "ago" %}
+            </div>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <div class="db-empty"><i class="bi bi-journal-x" style="color:#dbeafe;"></i><p>{% trans "No recent activity." %}</p></div>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}
+
+{# ═══════════════════════════════════
+   CHART DATA + JS
+═══════════════════════════════════ #}
+{% block extra_js %}
+<script id="db-data" type="application/json">
+{
+  "revData":        {{ rev_data|safe }},
+  "revLabels":      {{ rev_labels|safe }},
+  "patData":        {{ pat_data|safe }},
+  "patLabels":      {{ pat_labels|safe }},
+  "apptData":       {{ appt_data|safe }},
+  "apptLabels":     {{ appt_labels|safe }},
+  "donutData":      {{ appt_doughnut_data|safe }},
+  "donutLabels":    {{ appt_doughnut_labels|safe }},
+  "pendingCount":   {{ appts_pending_count|default:0 }}
+}
+</script>
+<script>
+(function() {
+  var d = JSON.parse(document.getElementById('db-data').textContent);
+
+  Chart.defaults.font.family = "'Inter','Noto Sans Khmer',system-ui,sans-serif";
+  Chart.defaults.font.size = 11;
+  Chart.defaults.color = '#94a3b8';
+  var grid = 'rgba(226,232,240,.6)';
+
+  /* ── Revenue line ──────────────────── */
+  new Chart(document.getElementById('chartRevenue'), {
+    type: 'line',
+    data: {
+      labels: d.revLabels,
+      datasets: [{
+        label: 'Revenue',
+        data: d.revData,
+        borderColor: '#2563eb',
+        backgroundColor: 'rgba(37,99,235,.07)',
+        fill: true, tension: 0.4,
+        pointBackgroundColor: '#2563eb',
+        pointRadius: 4, pointHoverRadius: 6, borderWidth: 2.5
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: function(c) { return ' $' + c.parsed.y.toFixed(2); } } }
+      },
+      scales: {
+        y: { beginAtZero: true, grid: { color: grid }, ticks: { callback: function(v) { return '$' + v; } } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+
+  /* ── Doughnut ──────────────────────── */
+  new Chart(document.getElementById('chartApptDonut'), {
+    type: 'doughnut',
+    data: {
+      labels: d.donutLabels,
+      datasets: [{
+        data: d.donutData,
+        backgroundColor: ['#f59e0b','#2563eb','#06b6d4','#10b981','#ef4444','#94a3b8'],
+        borderWidth: 3, borderColor: '#fff', hoverOffset: 7
+      }]
+    },
+    options: {
+      responsive: true, cutout: '70%',
+      plugins: {
+        legend: { position: 'bottom', labels: { boxWidth: 10, padding: 10, font: { size: 10 } } }
+      }
+    }
+  });
+
+  /* ── Patient bar ───────────────────── */
+  new Chart(document.getElementById('chartPatients'), {
+    type: 'bar',
+    data: {
+      labels: d.patLabels,
+      datasets: [{
+        label: 'Patients', data: d.patData,
+        backgroundColor: 'rgba(8,145,178,.7)',
+        borderRadius: 6, borderSkipped: false
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { beginAtZero: true, grid: { color: grid }, ticks: { stepSize: 1 } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+
+  /* ── Appointments bar ──────────────── */
+  new Chart(document.getElementById('chartAppts'), {
+    type: 'bar',
+    data: {
+      labels: d.apptLabels,
+      datasets: [{
+        label: 'Appointments', data: d.apptData,
+        backgroundColor: 'rgba(37,99,235,.65)',
+        borderRadius: 6, borderSkipped: false
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { beginAtZero: true, grid: { color: grid }, ticks: { stepSize: 1 } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+
+  /* ── KPI count-up ──────────────────── */
+  document.querySelectorAll('[data-countup]').forEach(function(el) {
+    var target = parseInt(el.dataset.countup, 10);
+    if (!target) return;
+    var current = 0, steps = 45, inc = target / steps, count = 0;
+    var t = setInterval(function() {
+      current = Math.min(current + inc, target); count++;
+      el.textContent = Math.round(current).toLocaleString();
+      if (count >= steps) { el.textContent = target.toLocaleString(); clearInterval(t); }
+    }, 18);
+  });
+})();
+</script>
+{% endblock %}

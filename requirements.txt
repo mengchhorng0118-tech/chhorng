@@ -1,5 +1,5 @@
-django>=5.1
-psycopg[binary]
+django>=4.2,<5.0
+mysqlclient
 pillow
 django-filter
 django-widget-tweaks

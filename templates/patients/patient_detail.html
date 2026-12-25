@@ -1,0 +1,75 @@
+{% extends "base/base.html" %}
+{% load i18n %}
+{% block title %}{{ patient.get_full_name }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0">{{ patient.get_full_name }}</h4>
+  <div class="d-flex gap-2">
+    <a href="{% url 'patients:edit' patient.pk %}" class="btn btn-outline-primary btn-sm"><i class="bi bi-pencil me-1"></i>{% trans "Edit" %}</a>
+    <a href="{% url 'encounters:create' %}?patient={{ patient.pk }}" class="btn btn-primary btn-sm"><i class="bi bi-plus me-1"></i>{% trans "New Encounter" %}</a>
+    <a href="{% url 'patients:list' %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i>{% trans "Back" %}</a>
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm p-4 text-center mb-3">
+      {% if patient.photo %}<img src="{{ patient.photo.url }}" class="rounded-circle mb-3" width="100" height="100" style="object-fit:cover;" alt="">
+      {% else %}<div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mx-auto mb-3" style="width:100px;height:100px;font-size:36px;">{{ patient.first_name|first|upper }}</div>{% endif %}
+      <h5 class="fw-bold mb-1">{{ patient.get_full_name }}</h5>
+      <span class="badge bg-primary mb-2">{{ patient.patient_code }}</span>
+      <div class="text-muted small">{{ patient.get_gender_display }} · {% trans "Age" %} {{ patient.age }}</div>
+    </div>
+    <div class="card border-0 shadow-sm p-3 small">
+      <div class="mb-2"><i class="bi bi-telephone text-primary me-2"></i>{{ patient.phone }}</div>
+      {% if patient.email %}<div class="mb-2"><i class="bi bi-envelope text-primary me-2"></i>{{ patient.email }}</div>{% endif %}
+      {% if patient.address %}<div class="mb-2"><i class="bi bi-geo-alt text-primary me-2"></i>{{ patient.address }}</div>{% endif %}
+      <div class="mb-2"><i class="bi bi-droplet text-danger me-2"></i>{% trans "Blood Type" %}: <strong>{{ patient.blood_type }}</strong></div>
+      {% if patient.allergies %}<div class="text-warning"><i class="bi bi-exclamation-triangle me-2"></i>{{ patient.allergies }}</div>{% endif %}
+    </div>
+  </div>
+  <div class="col-md-8">
+    <!-- Recent Appointments -->
+    <div class="card border-0 shadow-sm mb-3">
+      <div class="card-header bg-white border-0 py-3 d-flex justify-content-between">
+        <h6 class="fw-semibold mb-0">{% trans "Recent Appointments" %}</h6>
+        <a href="{% url 'appointments:create' %}?patient={{ patient.pk }}" class="btn btn-sm btn-outline-primary">{% trans "Book" %}</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0 small">
+          <thead class="table-light"><tr><th>{% trans "Date" %}</th><th>{% trans "Doctor" %}</th><th>{% trans "Status" %}</th></tr></thead>
+          <tbody>
+            {% for appt in appointments %}
+            <tr>
+              <td>{{ appt.appointment_date|date:"d M Y" }} {{ appt.start_time|time:"H:i" }}</td>
+              <td>Dr. {{ appt.doctor.user.get_full_name }}</td>
+              <td><span class="badge bg-secondary">{{ appt.get_status_display }}</span></td>
+            </tr>
+            {% empty %}<tr><td colspan="3" class="text-center text-muted py-3">{% trans "No appointments." %}</td></tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!-- Recent Encounters -->
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white border-0 py-3">
+        <h6 class="fw-semibold mb-0">{% trans "Recent Encounters" %}</h6>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0 small">
+          <thead class="table-light"><tr><th>{% trans "Date" %}</th><th>{% trans "Doctor" %}</th><th>{% trans "Status" %}</th><th></th></tr></thead>
+          <tbody>
+            {% for enc in encounters %}
+            <tr>
+              <td>{{ enc.encounter_date|date:"d M Y" }}</td>
+              <td>Dr. {{ enc.doctor.user.get_full_name }}</td>
+              <td><span class="badge bg-{% if enc.status == 'closed' %}secondary{% else %}primary{% endif %}">{{ enc.get_status_display }}</span></td>
+              <td><a href="{% url 'encounters:detail' enc.pk %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></a></td>
+            </tr>
+            {% empty %}<tr><td colspan="4" class="text-center text-muted py-3">{% trans "No encounters." %}</td></tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

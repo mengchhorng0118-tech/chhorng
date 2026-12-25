@@ -1,0 +1,78 @@
+﻿{% extends "base/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Suppliers" %} — MedCore{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+  <div>
+    <h4 class="mc-page-title mb-0">{% trans "Suppliers" %}</h4>
+    <p class="mc-page-date mb-0" style="font-family:'Noto Sans Khmer',sans-serif;">បញ្ជីអ្នកផ្គត់ផ្គង់</p>
+  </div>
+  {% if request.user.is_admin or request.user.is_pharmacist %}
+  <a href="{% url 'pharmacy:supplier_create' %}" class="mc-cta-btn"><i class="bi bi-plus-lg"></i>{% trans "Add Supplier" %}</a>
+  {% endif %}
+</div>
+
+<div class="mc-panel mb-3">
+  <form method="get" style="padding:.8rem 1.2rem;">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-5">
+        <div style="position:relative;">
+          <i class="bi bi-search" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:.85rem;"></i>
+          <input type="text" name="q" value="{{ q }}" placeholder="{% trans 'Search suppliers...' %}"
+                 style="width:100%;padding:7px 10px 7px 32px;border:1.5px solid #E8EEF6;border-radius:9px;font-size:.82rem;outline:none;">
+        </div>
+      </div>
+      <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary btn-sm px-4">{% trans "Search" %}</button>
+        <a href="{% url 'pharmacy:supplier_list' %}" class="btn btn-outline-secondary btn-sm px-3">{% trans "Clear" %}</a>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="mc-panel">
+  <div class="table-responsive">
+    <table class="mc-table">
+      <thead>
+        <tr>
+          <th>{% trans "Supplier Name" %}</th>
+          <th>{% trans "Contact Person" %}</th>
+          <th>{% trans "Phone" %}</th>
+          <th>{% trans "Email" %}</th>
+          <th>{% trans "Status" %}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in suppliers %}
+        <tr>
+          <td style="font-weight:600;font-size:.8rem;color:#0f172a;">{{ s.name }}</td>
+          <td style="font-size:.78rem;">{{ s.contact_person|default:"—" }}</td>
+          <td style="font-size:.78rem;">{{ s.phone|default:"—" }}</td>
+          <td style="font-size:.78rem;">{{ s.email|default:"—" }}</td>
+          <td>
+            <span style="font-size:.64rem;font-weight:700;border-radius:20px;padding:3px 10px;
+              {% if s.is_active %}background:#ecfdf5;color:#059669;{% else %}background:#fef2f2;color:#dc2626;{% endif %}">
+              {% if s.is_active %}{% trans "Active" %}{% else %}{% trans "Inactive" %}{% endif %}
+            </span>
+          </td>
+          <td>
+            {% if request.user.is_admin or request.user.is_pharmacist %}
+            <div class="d-flex gap-1">
+              <a href="{% url 'pharmacy:supplier_edit' s.pk %}" style="font-size:.68rem;font-weight:600;color:#059669;background:#ecfdf5;border-radius:7px;padding:4px 10px;text-decoration:none;"><i class="bi bi-pencil"></i></a>
+              {% if request.user.is_admin %}
+              <a href="{% url 'pharmacy:supplier_delete' s.pk %}" style="font-size:.68rem;font-weight:600;color:#dc2626;background:#fef2f2;border-radius:7px;padding:4px 10px;text-decoration:none;"><i class="bi bi-trash"></i></a>
+              {% endif %}
+            </div>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6"><div class="mc-empty"><i class="bi bi-truck" style="color:#dbeafe;"></i><p>{% trans "No suppliers found." %}</p></div></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if page_obj.has_other_pages %}<div style="padding:.75rem 1.2rem;border-top:1px solid #F1F5F9;">{% include "base/pagination.html" %}</div>{% endif %}
+</div>
+{% endblock %}

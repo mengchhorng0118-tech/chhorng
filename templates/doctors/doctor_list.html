@@ -1,0 +1,394 @@
+﻿{% extends "base/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Doctor Management" %} — MedCore{% endblock %}
+
+{% block extra_css %}
+<style>
+/* ═══════════════════════════════════════════════
+   DOCTOR MANAGEMENT — PREMIUM UI
+═══════════════════════════════════════════════ */
+
+/* KPI strip */
+.dm-kpi {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.1rem 1.3rem;
+  box-shadow: 0 1px 3px rgba(30,58,138,.06), 0 4px 14px rgba(30,58,138,.05);
+  border: 1px solid rgba(226,232,240,.8);
+  display: flex; align-items: center; gap: 1rem;
+  transition: transform .18s, box-shadow .18s;
+}
+.dm-kpi:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(30,58,138,.1); }
+.dm-kpi-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+}
+.dm-kpi-num { font-size: 1.6rem; font-weight: 800; color: #0f172a; line-height: 1; }
+.dm-kpi-lbl { font-size: .68rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: .06em; }
+.dm-kpi-lbl-km { font-family: 'Noto Sans Khmer',sans-serif; font-size: .66rem; color: #94a3b8; display: block; }
+
+/* Doctor cards */
+.dm-card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1.5px solid #F1F5F9;
+  box-shadow: 0 1px 3px rgba(30,58,138,.05), 0 4px 14px rgba(30,58,138,.04);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s;
+  overflow: hidden;
+  height: 100%;
+  display: flex; flex-direction: column;
+  position: relative;
+}
+.dm-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(37,99,235,.13);
+  border-color: #bfdbfe;
+}
+.dm-card-inactive {
+  border-color: #fecaca !important;
+  opacity: .82;
+}
+
+/* Card top gradient stripe */
+.dm-card-stripe {
+  height: 5px;
+  background: linear-gradient(90deg, #2563eb, #0ea5e9);
+  flex-shrink: 0;
+}
+.dm-card-inactive .dm-card-stripe {
+  background: linear-gradient(90deg, #dc2626, #f87171);
+}
+
+.dm-card-body { padding: 1.3rem 1.2rem 1rem; flex: 1; display: flex; flex-direction: column; }
+
+/* Photo */
+.dm-photo-wrap {
+  width: 72px; height: 72px;
+  border-radius: 50%; flex-shrink: 0;
+  margin: 0 auto .9rem; position: relative;
+}
+.dm-photo {
+  width: 72px; height: 72px; border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #EFF6FF;
+  box-shadow: 0 4px 12px rgba(37,99,235,.18);
+}
+.dm-photo-init {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: linear-gradient(135deg,#2563eb,#0ea5e9);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; font-weight: 800; color: #fff;
+  border: 3px solid #EFF6FF;
+  box-shadow: 0 4px 12px rgba(37,99,235,.18);
+}
+.dm-status-dot {
+  position: absolute; bottom: 2px; right: 2px;
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2.5px solid #fff;
+}
+.dm-dot-active   { background: #22c55e; }
+.dm-dot-inactive { background: #94a3b8; }
+
+/* Card text */
+.dm-name  { font-size: .9rem; font-weight: 800; color: #0f172a; text-align: center; margin-bottom: .25rem; }
+.dm-spec  { font-size: .68rem; font-weight: 700; color: #2563eb; background: #eff6ff; border-radius: 20px; padding: 2px 10px; display: inline-block; }
+.dm-code  { font-size: .65rem; font-family: monospace; font-weight: 700; color: #94a3b8; background: #F8FAFC; border-radius: 6px; padding: 1px 7px; }
+.dm-dept  { font-size: .72rem; color: #64748b; }
+.dm-fee   { font-size: .7rem; color: #94a3b8; }
+
+/* Status badge */
+.dm-badge {
+  font-size: .62rem; font-weight: 700; border-radius: 20px; padding: 2px 9px;
+}
+.dm-badge-active   { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
+.dm-badge-inactive { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+
+/* Card footer actions */
+.dm-card-foot {
+  border-top: 1px solid #F1F5F9;
+  padding: .7rem 1rem;
+  display: flex; gap: .4rem;
+}
+.dm-btn {
+  flex: 1; text-align: center; font-size: .7rem; font-weight: 600;
+  border-radius: 8px; padding: 6px 4px;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all .12s; display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+}
+.dm-btn:hover { transform: translateY(-1px); }
+.dm-btn-view   { background: #eff6ff; color: #2563eb; }
+.dm-btn-view:hover { background: #dbeafe; }
+.dm-btn-edit   { background: #ecfdf5; color: #059669; }
+.dm-btn-edit:hover { background: #dcfce7; }
+.dm-btn-toggle { background: #fff7ed; color: #d97706; }
+.dm-btn-toggle:hover { background: #fed7aa; }
+.dm-btn-delete { background: #fef2f2; color: #dc2626; }
+.dm-btn-delete:hover { background: #fee2e2; }
+
+/* Filter bar */
+.dm-filter {
+  background: #fff;
+  border-radius: 14px;
+  padding: .9rem 1.3rem;
+  box-shadow: 0 1px 3px rgba(30,58,138,.05);
+  border: 1px solid rgba(226,232,240,.8);
+  margin-bottom: 1.2rem;
+}
+.dm-search-wrap {
+  position: relative;
+}
+.dm-search-icon {
+  position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+  color: #94a3b8; font-size: .85rem; pointer-events: none;
+}
+.dm-search-input {
+  width: 100%; padding: 8px 12px 8px 32px;
+  border: 1.5px solid #E8EEF6; border-radius: 10px;
+  font-size: .82rem; color: #334155; outline: none;
+  transition: border-color .15s;
+}
+.dm-search-input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.08); }
+.dm-select {
+  width: 100%; padding: 8px 12px;
+  border: 1.5px solid #E8EEF6; border-radius: 10px;
+  font-size: .82rem; color: #334155; outline: none;
+  background: #fff; cursor: pointer;
+  transition: border-color .15s;
+}
+.dm-select:focus { border-color: #2563eb; }
+
+/* Empty state */
+.dm-empty {
+  text-align: center; padding: 4rem 2rem; color: #cbd5e1;
+}
+.dm-empty i { font-size: 3rem; display: block; margin-bottom: 1rem; }
+.dm-empty p { font-size: .88rem; color: #94a3b8; }
+
+/* Schedule table */
+.dm-sched-day {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 9px;
+  font-size: .68rem; font-weight: 700;
+}
+.dm-sched-avail   { background: #eff6ff; color: #2563eb; }
+.dm-sched-unavail { background: #F8FAFC; color: #94a3b8; }
+</style>
+{% endblock %}
+
+{% block content %}
+
+{# ── Page header ── #}
+<div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
+  <div>
+    <h4 class="mc-page-title mb-0">{% trans "Doctor Management" %}</h4>
+    <p class="mc-page-date mb-0" style="font-family:'Noto Sans Khmer',sans-serif;">គ្រប់គ្រងវេជ្ជបណ្ឌិត</p>
+  </div>
+  {% if request.user.is_admin %}
+  <a href="{% url 'doctors:create' %}" class="mc-cta-btn">
+    <i class="bi bi-person-plus-fill"></i>{% trans "Add New Doctor" %}
+  </a>
+  {% endif %}
+</div>
+
+{# ── KPI strip ── #}
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-lg-3">
+    <div class="dm-kpi">
+      <div class="dm-kpi-icon mc-ic-blue"><i class="bi bi-person-badge-fill"></i></div>
+      <div>
+        <span class="dm-kpi-lbl-km">វេជ្ជបណ្ឌិតសរុប</span>
+        <div class="dm-kpi-num">{{ total }}</div>
+        <div class="dm-kpi-lbl">{% trans "Total Doctors" %}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="dm-kpi">
+      <div class="dm-kpi-icon mc-ic-green"><i class="bi bi-check-circle-fill"></i></div>
+      <div>
+        <span class="dm-kpi-lbl-km">ធ្វើការ</span>
+        <div class="dm-kpi-num">{{ active_count }}</div>
+        <div class="dm-kpi-lbl">{% trans "Active Doctors" %}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="dm-kpi">
+      <div class="dm-kpi-icon mc-ic-red"><i class="bi bi-dash-circle-fill"></i></div>
+      <div>
+        <span class="dm-kpi-lbl-km">ព្យួរ</span>
+        <div class="dm-kpi-num">{{ inactive_count }}</div>
+        <div class="dm-kpi-lbl">{% trans "Inactive" %}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="dm-kpi">
+      <div class="dm-kpi-icon mc-ic-cyan"><i class="bi bi-building-fill"></i></div>
+      <div>
+        <span class="dm-kpi-lbl-km">នាយកដ្ឋាន</span>
+        <div class="dm-kpi-num">{{ departments|length }}</div>
+        <div class="dm-kpi-lbl">{% trans "Departments" %}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{# ── Filter / search bar ── #}
+<div class="dm-filter">
+  <form method="get">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-4">
+        <label style="font-size:.68rem;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:4px;">{% trans "Search" %}</label>
+        <div class="dm-search-wrap">
+          <i class="bi bi-search dm-search-icon"></i>
+          <input type="text" name="q" value="{{ q }}"
+                 class="dm-search-input"
+                 placeholder="{% trans 'Name, code, specialization...' %}">
+        </div>
+      </div>
+      <div class="col-md-3">
+        <label style="font-size:.68rem;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:4px;">{% trans "Department" %}</label>
+        <select name="department" class="dm-select">
+          <option value="">{% trans "All Departments" %}</option>
+          {% for dept in departments %}
+            <option value="{{ dept.pk }}" {% if sel_dept == dept.pk|stringformat:"s" %}selected{% endif %}>{{ dept.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label style="font-size:.68rem;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:4px;">{% trans "Status" %}</label>
+        <select name="status" class="dm-select">
+          <option value="">{% trans "All Status" %}</option>
+          <option value="active"   {% if sel_status == "active"   %}selected{% endif %}>✓ {% trans "Active" %}</option>
+          <option value="inactive" {% if sel_status == "inactive" %}selected{% endif %}>○ {% trans "Inactive" %}</option>
+        </select>
+      </div>
+      <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary btn-sm px-4 fw-semibold">
+          <i class="bi bi-search me-1"></i>{% trans "Search" %}
+        </button>
+        <a href="{% url 'doctors:list' %}" class="btn btn-outline-secondary btn-sm px-3">
+          {% trans "Reset" %}
+        </a>
+      </div>
+    </div>
+  </form>
+</div>
+
+{# ── Doctor cards ── #}
+{% if doctors %}
+
+<div class="row g-3 mb-4">
+  {% for doc in doctors %}
+  <div class="col-sm-6 col-md-4 col-lg-3">
+    <div class="dm-card {% if not doc.is_active %}dm-card-inactive{% endif %}">
+      <div class="dm-card-stripe"></div>
+      <div class="dm-card-body">
+
+        {# Photo #}
+        <div class="dm-photo-wrap mx-auto">
+          {% if doc.photo %}
+            <img src="{{ doc.photo.url }}" class="dm-photo" alt="">
+          {% else %}
+            <div class="dm-photo-init">{{ doc.user.first_name|first|upper }}</div>
+          {% endif %}
+          <span class="dm-status-dot {% if doc.is_active %}dm-dot-active{% else %}dm-dot-inactive{% endif %}"></span>
+        </div>
+
+        {# Name + badge + code #}
+        <div class="text-center mb-2">
+          <div class="dm-name">Dr. {{ doc.user.get_full_name }}</div>
+          <div class="mb-1">
+            <span class="dm-spec">{{ doc.specialization|default:"—" }}</span>
+          </div>
+          <span class="dm-code">{{ doc.doctor_code }}</span>
+        </div>
+
+        {# Details #}
+        <div class="d-flex flex-column gap-1 mb-2">
+          {% if doc.department %}
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-building" style="color:#94a3b8;width:14px;text-align:center;font-size:.75rem;"></i>
+            <span class="dm-dept">{{ doc.department.name }}</span>
+          </div>
+          {% endif %}
+          {% if doc.user.phone %}
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-telephone" style="color:#94a3b8;width:14px;text-align:center;font-size:.75rem;"></i>
+            <span class="dm-fee">{{ doc.user.phone }}</span>
+          </div>
+          {% endif %}
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-currency-dollar" style="color:#94a3b8;width:14px;text-align:center;font-size:.75rem;"></i>
+            <span class="dm-fee">${{ doc.consultation_fee }} {% trans "fee" %}</span>
+          </div>
+          {% if doc.qualification %}
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-award" style="color:#94a3b8;width:14px;text-align:center;font-size:.75rem;"></i>
+            <span class="dm-fee">{{ doc.qualification|truncatechars:30 }}</span>
+          </div>
+          {% endif %}
+        </div>
+
+        {# Status badge #}
+        <div class="mt-auto text-center">
+          <span class="dm-badge {% if doc.is_active %}dm-badge-active{% else %}dm-badge-inactive{% endif %}">
+            {% if doc.is_active %}● {% trans "Active" %}{% else %}○ {% trans "Inactive" %}{% endif %}
+          </span>
+        </div>
+
+      </div>{# /card-body #}
+
+      {# Footer actions #}
+      <div class="dm-card-foot">
+        <a href="{% url 'doctors:detail' doc.pk %}" class="dm-btn dm-btn-view" title="{% trans 'View Profile' %}">
+          <i class="bi bi-eye"></i> {% trans "View" %}
+        </a>
+        {% if request.user.is_admin %}
+        <a href="{% url 'doctors:edit' doc.pk %}" class="dm-btn dm-btn-edit" title="{% trans 'Edit' %}">
+          <i class="bi bi-pencil"></i> {% trans "Edit" %}
+        </a>
+        <form method="post" action="{% url 'doctors:toggle' doc.pk %}" style="flex:1;">
+          {% csrf_token %}
+          <button type="submit" class="dm-btn dm-btn-toggle w-100" title="{% trans 'Toggle Status' %}">
+            {% if doc.is_active %}
+              <i class="bi bi-pause-fill"></i>
+            {% else %}
+              <i class="bi bi-play-fill"></i>
+            {% endif %}
+          </button>
+        </form>
+        <a href="{% url 'doctors:delete' doc.pk %}" class="dm-btn dm-btn-delete" title="{% trans 'Delete' %}">
+          <i class="bi bi-trash3"></i>
+        </a>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{# Pagination #}
+{% if page_obj.has_other_pages %}
+<div class="d-flex justify-content-center mt-3">
+  {% include "base/pagination.html" %}
+</div>
+{% endif %}
+
+{% else %}
+<div class="dm-empty mc-panel">
+  <i class="bi bi-person-badge" style="color:#dbeafe;"></i>
+  <p>{% trans "No doctors match your search." %}</p>
+  {% if request.user.is_admin %}
+  <a href="{% url 'doctors:create' %}" class="mc-cta-btn" style="display:inline-flex;margin-top:.5rem;">
+    <i class="bi bi-person-plus-fill"></i> {% trans "Add First Doctor" %}
+  </a>
+  {% endif %}
+</div>
+{% endif %}
+
+{% endblock %}

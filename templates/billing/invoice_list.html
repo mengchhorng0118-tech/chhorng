@@ -1,0 +1,118 @@
+{% extends "base/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Invoices" %} — MedCore{% endblock %}
+
+{% block content %}
+
+{# ── Page header ── #}
+<div class="mc-page-header">
+  <div>
+    <h4 class="mc-page-title">{% trans "Invoices" %}</h4>
+    <p class="mc-page-date">{% trans "Billing & Payments" %}</p>
+  </div>
+  <a href="{% url 'billing:create' %}" class="mc-cta-btn">
+    <i class="bi bi-plus-lg"></i> {% trans "New Invoice" %}
+  </a>
+</div>
+
+{# ── Filter card ── #}
+<div class="mc-panel mb-3" style="border-radius:12px;">
+  <div style="padding:.85rem 1.2rem;">
+    <form method="get" class="d-flex align-items-center gap-2 flex-wrap">
+      <select name="status" class="form-select form-select-sm" style="max-width:200px;border-radius:9px;">
+        <option value="">{% trans "All Statuses" %}</option>
+        {% for val, label in status_choices %}
+          <option value="{{ val }}" {% if request.GET.status == val %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="btn btn-primary btn-sm px-4">{% trans "Filter" %}</button>
+      <a href="{% url 'billing:list' %}" class="btn btn-outline-secondary btn-sm px-3">{% trans "Clear" %}</a>
+    </form>
+  </div>
+</div>
+
+{# ── Invoice table ── #}
+<div class="mc-panel">
+  <div class="table-responsive">
+    <table class="mc-table">
+      <thead>
+        <tr>
+          <th>{% trans "Invoice #" %}</th>
+          <th>{% trans "Patient" %}</th>
+          <th>{% trans "Total" %}</th>
+          <th>{% trans "Paid" %}</th>
+          <th>{% trans "Balance" %}</th>
+          <th>{% trans "Status" %}</th>
+          <th>{% trans "Date" %}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for inv in invoices %}
+        <tr>
+          <td>
+            <span class="mc-pt-code">{{ inv.invoice_number }}</span>
+          </td>
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              <div class="mc-row-av">{{ inv.patient.first_name|first|upper }}</div>
+              <div>
+                <div class="fw-semibold" style="font-size:.78rem;">{{ inv.patient.get_full_name }}</div>
+                <div class="text-muted" style="font-size:.68rem;">{{ inv.patient.patient_code }}</div>
+              </div>
+            </div>
+          </td>
+          <td class="fw-semibold">${{ inv.total }}</td>
+          <td class="text-success fw-semibold">${{ inv.amount_paid }}</td>
+          <td>
+            {% if inv.balance_due > 0 %}
+              <span class="fw-bold" style="color:#dc2626;">${{ inv.balance_due }}</span>
+            {% else %}
+              <span class="text-muted">$0.00</span>
+            {% endif %}
+          </td>
+          <td>
+            <span class="mc-badge mc-badge-{{ inv.status }}">{{ inv.get_status_display }}</span>
+          </td>
+          <td class="text-muted">{{ inv.created_at|date:"d M Y" }}</td>
+          <td>
+            <div class="d-flex gap-1">
+              <a href="{% url 'billing:detail' inv.pk %}"
+                 class="btn btn-sm"
+                 style="background:#f1f5f9;color:#475569;border-radius:7px;padding:4px 10px;font-size:.72rem;">
+                <i class="bi bi-eye"></i>
+              </a>
+              {% if inv.balance_due > 0 %}
+              <a href="{% url 'payments:create' inv.pk %}"
+                 class="btn btn-sm"
+                 style="background:#dcfce7;color:#16a34a;border-radius:7px;padding:4px 10px;font-size:.72rem;">
+                <i class="bi bi-cash"></i>
+              </a>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="8">
+            <div class="mc-empty">
+              <i class="bi bi-receipt"></i>
+              <p>{% trans "No invoices found." %}</p>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if page_obj and page_obj.has_other_pages %}
+  <div style="padding:.75rem 1.2rem;border-top:1px solid #F1F5F9;">
+    {% include "base/pagination.html" %}
+  </div>
+  {% endif %}
+
+</div>
+
+{% endblock %}
